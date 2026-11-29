@@ -8,6 +8,20 @@
 <title>我的主治醫師之路</title>
 <meta name="author" content="alexchiencsl (Threads)">
 <meta name="copyright" content="© 2026 alexchiencsl. All rights reserved.">
+<meta name="description" content="住院醫師模擬器・養成、職場兩難、臨床急救到專科考試">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://alexchiencsl-cloud.github.io/become-a-doctor/">
+<meta property="og:title" content="我的主治醫師之路｜住院醫師模擬器">
+<meta property="og:description" content="從 R1 菜鳥到專科甄審大考！體驗值班排程、臨床急救、醫院職場兩難與紙娃娃造型系統。">
+<meta property="og:image" content="https://alexchiencsl-cloud.github.io/become-a-doctor/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="我的主治醫師之路｜住院醫師模擬器">
+<meta name="twitter:description" content="從 R1 菜鳥到專科甄審大考！體驗值班排程、臨床急救、醫院職場兩難與紙娃娃造型系統。">
+<meta name="twitter:image" content="https://alexchiencsl-cloud.github.io/become-a-doctor/assets/og-image.jpg">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1162,7 +1176,7 @@ function normAv(a){
   if(a==='f') return {...AV_PRESETS.f};
   return {...AV_PRESETS.m, ...a};
 }
-let av = normAv(_initCx.av || 'm');
+let av = normAv(loadCodex().av || 'm');
 
 function drawAv(cv,avData,bg=true,opts={}){
  const a=normAv(avData), x=cv.getContext('2d'),{tired=false,rank=1,dept='',mood='normal'}=opts;

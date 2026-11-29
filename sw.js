@@ -1,9 +1,17 @@
-const CACHE_VERSION = 'vsgame-v2';
+const CACHE_VERSION = 'vsgame-v3';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 const FONT_CACHE = `${CACHE_VERSION}-fonts`;
 
-const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest'];
+const SHELL_ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/apple-touch-icon.png',
+  './assets/og-image.jpg'
+];
 const FONT_MAX_ENTRIES = 20;
 
 self.addEventListener('install', (event) => {
