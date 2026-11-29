@@ -1,0 +1,11 @@
+{
+  "name": "我的主治醫師之路",
+  "short_name": "主治醫師之路",
+  "description": "住院醫師模擬器・養成、職場兩難、臨床急救到專科考試",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#061A23",
+  "theme_color": "#08232E"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "attending-doctor-path",
+  "version": "2.0.0",
+  "description": "《我的主治醫師之路》— 住院醫師模擬器商業發行版",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "validate": "node -e \"const fs=require('fs');['IM','SURG','PED','OBGYN','EM','NEURO'].forEach(d=>{const j=JSON.parse(fs.readFileSync('data/'+d+'.json','utf8'));console.log(d,j.events.length,j.exams.length);});\""
+  },
+  "keywords": ["medical", "simulation", "rpg", "html5-game"],
+  "author": "alexchiencsl",
+  "license": "SEE LICENSE IN index.html"
+}

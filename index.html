@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<!-- 《我的主治醫師之路》 © 2026 原創作者：Threads @alexchiencsl (https://www.threads.net/@alexchiencsl) 。題庫、程式、美術與音樂皆為原創，轉載請註明出處。 -->
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08232E">
+<title>我的主治醫師之路</title>
+<meta name="author" content="alexchiencsl (Threads)">
+<meta name="copyright" content="© 2026 alexchiencsl. All rights reserved.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg-deep:#08232E;
+  --bg-mid:#0F3B4A;
+  --ink:#102F3B;
+  --sub:#3A5661;
+  --teal:#0E8A9B;
+  --teal-l:#39D0E0;
+  --gold:#EBB548;
+  --gold-d:#B97D19;
+  --blue:#2B7BBF;
+  --green:#2E9E69;
+  --red:#D4435B;
+  --amber:#E49B2F;
+  --purple:#7C5CC4;
+  --line:rgba(255,255,255,.35);
+  color-scheme:light;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;height:100dvh;margin:0}
+body{
+  font-family:'Noto Sans TC',system-ui,sans-serif;
+  color:var(--ink);
+  background:#061A23;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;-webkit-user-select:none;
+  overscroll-behavior:none;touch-action:manipulation;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#07222D;z-index:20}
+#app{
+  position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden;
+  background:
+    radial-gradient(90% 45% at 80% 10%,rgba(67,208,224,.22),transparent 65%),
+    radial-gradient(70% 40% at 15% 25%,rgba(255,209,122,.13),transparent 60%),
+    radial-gradient(80% 50% at 50% 90%,rgba(24,142,163,.25),transparent 70%),
+    linear-gradient(175deg,#092531 0%,#0E3847 45%,#0B2D3A 100%);
+  box-shadow:0 0 50px rgba(0,0,0,.55);
+}
+/* 醫院玻璃帷幕夜景氛圍層 */
+#app::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(90deg,transparent 0 18%,rgba(255,255,255,.03) 18% 18.4%,transparent 18.4% 48%,rgba(255,255,255,.03) 48% 48.4%,transparent 48.4% 78%,rgba(255,255,255,.03) 78% 78.4%,transparent 78.4%),
+    radial-gradient(circle at 86% 24%,rgba(255,220,145,.28) 0 4px,transparent 26px),
+    radial-gradient(circle at 14% 72%,rgba(90,220,235,.18) 0 3px,transparent 24px),
+    radial-gradient(circle at 90% 78%,rgba(255,210,130,.2) 0 3px,transparent 20px);
+}
+button{font:inherit;color:inherit;cursor:pointer;padding:0;margin:0}
+:where(button,a,input):focus-visible{outline:3px solid #39D0E0;outline-offset:2px}
+canvas{image-rendering:auto}
+svg.ic{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.hand{
+  font-family:'Kaiti TC','STKaiti','DFKai-SB','Noto Serif TC',serif;
+  font-style:italic;letter-spacing:.4px;
+}
+
+.screen{
+  position:absolute;inset:0 0 24px 0;z-index:1;
+  display:none;flex-direction:column;gap:7px;padding:8px 11px 10px;
+}
+.screen.on{display:flex;animation:scr .35s}
+@keyframes scr{from{opacity:0;transform:scale(.985)}}
+
+/* 玻璃擬態卡片 */
+.px{
+  background:linear-gradient(180deg,rgba(255,255,255,.93),rgba(236,248,251,.88));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:16px;
+  box-shadow:0 10px 26px -8px rgba(4,24,33,.5),0 1px 0 rgba(255,255,255,.9) inset;
+}
+.glass-dark{
+  background:linear-gradient(180deg,rgba(14,50,64,.72),rgba(8,31,41,.82));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(118,225,240,.28);
+  border-radius:16px;
+  box-shadow:0 12px 28px -8px rgba(2,14,20,.65),0 1px 0 rgba(255,255,255,.15) inset;
+}
+.btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(235,246,249,.92));
+  border:1px solid rgba(255,255,255,.85);
+  border-radius:14px;
+  box-shadow:0 6px 14px -5px rgba(4,24,33,.35),0 1px 0 #fff inset;
+  transition:transform .12s,box-shadow .12s,filter .12s,border-color .15s;
+}
+.btn:active{transform:scale(.97);filter:brightness(.97)}
+.btn[disabled]{pointer-events:none;opacity:.5}
+
+/* ---------- 開始畫面 (#s-start) ---------- */
+#s-start{overflow-y:auto;scrollbar-width:none;gap:7px;padding-bottom:8px}
+#s-start::-webkit-scrollbar{display:none}
+
+.hero{
+  flex:none;position:relative;padding:8px 6px 6px;text-align:center;color:#fff;
+}
+.hero-q-l,.hero-q-r{
+  position:absolute;top:6px;font-size:10px;line-height:1.35;color:rgba(218,243,248,.75);pointer-events:none;
+}
+.hero-q-l{left:2px;text-align:left}
+.hero-q-r{right:2px;text-align:right;top:38px}
+.codex-btn{
+  position:absolute;right:0;top:2px;z-index:3;
+  font-size:11px;font-weight:900;padding:4px 9px;border-radius:20px;
+  background:rgba(16,66,82,.78);border:1px solid rgba(120,230,242,.5);color:#E9FCFF;
+  box-shadow:0 3px 10px rgba(0,0,0,.3);
+}
+.hero-title-wrap{position:relative;display:inline-block;padding:0 12px}
+.hero-ecg{
+  position:absolute;left:-28px;right:-28px;top:4px;height:26px;opacity:.55;pointer-events:none;overflow:hidden;
+}
+.hero-ecg::before{
+  content:"";position:absolute;inset:0 -180px 0 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='26'%3E%3Cpath d='M0 14H66L72 14L77 3L83 24L89 14H180' fill='none' stroke='%235FE7F7' stroke-width='2'/%3E%3C/svg%3E") repeat-x;
+  animation:ecg2 3.2s linear infinite;will-change:transform;
+}
+@keyframes ecg2{to{transform:translate3d(-180px,0,0)}}
+.hero-small{
+  display:inline-block;font-family:'Noto Serif TC',serif;font-size:17px;font-weight:900;
+  color:#E9FBFF;text-shadow:0 2px 10px rgba(57,208,224,.6);margin-bottom:1px;
+}
+.hero h1{
+  margin:0;font-family:'Noto Serif TC',serif;font-size:30px;font-weight:900;line-height:1.05;
+  letter-spacing:1.5px;
+  background:linear-gradient(180deg,#FFFDF4 20%,#F2CB72 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.55));
+}
+.hero-sub{
+  margin:5px auto 0;display:inline-block;padding:3px 12px;border-radius:20px;
+  background:rgba(8,31,41,.55);border:1px solid rgba(255,255,255,.16);
+  font-size:11px;color:#DFF6FA;letter-spacing:.3px;
+}
+
+/* 建立角色卡 */
+.role-card{flex:none;padding:8px 10px 9px}
+.card-hd{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;
+  font-size:13px;font-weight:900;color:#0E3C4A;
+}
+.card-hd span.r{font-size:11px;font-weight:500;color:#547885}
+.setup-row{display:flex;gap:10px;align-items:stretch}
+.gsel{display:flex;gap:7px;flex:none}
+.gb{
+  position:relative;width:68px;padding:4px 4px 3px;text-align:center;font-size:11.5px;font-weight:800;
+  border-radius:12px;background:#F4FAFC;border:2px solid rgba(14,138,155,.18);
+}
+.gb canvas{width:54px;height:54px;display:block;margin:0 auto 2px;border-radius:10px;background:#DCEFF6}
+.gb.sel{
+  background:linear-gradient(180deg,#FFFDF6,#FFF2D2);
+  border:2px solid var(--gold);
+  box-shadow:0 0 0 2px rgba(235,181,72,.35),0 6px 14px rgba(185,125,25,.28);
+}
+.chk{
+  position:absolute;width:18px;height:18px;border-radius:50%;
+  background:linear-gradient(135deg,#F7CE68,#D4931E);color:#fff;font-size:11px;font-weight:900;
+  display:none;place-items:center;box-shadow:0 2px 5px rgba(0,0,0,.3);border:1.5px solid #fff;
+}
+.gb .chk{right:3px;bottom:20px}
+.gb.sel .chk{display:grid}
+
+.name-box{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.name-box label{font-size:11.5px;font-weight:800;color:var(--ink);margin-bottom:3px}
+.inp-wrap{position:relative;display:flex;align-items:center}
+.inp-wrap input{
+  width:100%;padding:8px 28px 8px 10px;font:inherit;font-size:14.5px;font-weight:700;
+  border:1.5px solid rgba(14,138,155,.32);border-radius:10px;background:#fff;color:var(--ink);outline:none;
+}
+.inp-wrap input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,138,155,.15)}
+.inp-wrap .pen{position:absolute;right:9px;font-size:13px;opacity:.55;pointer-events:none}
+.name-tip{margin-top:4px;font-size:10.5px;color:#5D7C87}
+
+/* 區段標題（深底白字） */
+.sect-w{
+  flex:none;display:flex;justify-content:space-between;align-items:center;
+  color:#E9FAFC;font-size:12.5px;font-weight:900;padding:1px 2px;
+  text-shadow:0 1px 4px rgba(0,0,0,.45);
+}
+.sect-w small.hand{font-size:11px;font-weight:500;color:rgba(205,240,246,.82)}
+
+/* 特質 2x2 */
+.tlist{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tb{
+  position:relative;padding:7px 8px;text-align:left;border-radius:13px;
+  display:flex;align-items:center;gap:7px;border:2px solid rgba(255,255,255,.85);
+}
+.tb .tico{
+  width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center;font-size:18px;
+  background:rgba(14,138,155,.1);
+}
+.tb .tinf{min-width:0;flex:1}
+.tb b{display:block;font-size:12px;font-weight:900;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb small{display:block;font-size:10px;color:var(--sub);line-height:1.25;margin-top:1px}
+.tb .chk{right:6px;top:6px}
+.tb.sel{
+  background:linear-gradient(180deg,#FFFDF5,#FFF0CA);
+  border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(235,181,72,.35),0 6px 14px rgba(185,125,25,.28);
+}
+.tb.sel .chk{display:grid}
+
+/* 專科選擇 */
+.dg{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.db{
+  position:relative;display:flex;align-items:center;gap:7px;padding:7px 26px 7px 8px;
+  text-align:left;border-radius:13px;border:2px solid rgba(255,255,255,.85);
+}
+.db.w{grid-column:span 2}
+.db .e{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:21px;flex:none;background:rgba(255,255,255,.75);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.db .dinf{min-width:0;flex:1}
+.db b{display:block;font-size:13.5px;font-weight:900;line-height:1.15}
+.db small{display:block;font-size:10.5px;color:var(--sub);margin-top:1px}
+.db .poetic{display:block;font-size:10px;color:#5D7D88;margin-top:1px}
+.db .clr{position:absolute;right:26px;top:6px;font-size:10px;font-weight:900;color:#1D8855;background:rgba(255,255,255,.85);padding:1px 5px;border-radius:8px}
+.db .radio{
+  position:absolute;right:7px;top:50%;transform:translateY(-50%);
+  width:18px;height:18px;border-radius:50%;border:2px solid rgba(15,54,64,.25);background:rgba(255,255,255,.8);
+  display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;
+}
+.db.sel{
+  border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(235,181,72,.38),0 8px 18px -4px rgba(185,125,25,.35);
+}
+.db.sel .radio{background:linear-gradient(135deg,#F7CE68,#D4931E);border-color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.db[data-k=IM]{background:linear-gradient(135deg,#FFFFFF,#DFEEFC)}
+.db[data-k=SURG]{background:linear-gradient(135deg,#FFFFFF,#DCF4EA)}
+.db[data-k=PED]{background:linear-gradient(135deg,#FFFFFF,#FDE4EE)}
+.db[data-k=OBGYN]{background:linear-gradient(135deg,#FFFFFF,#ECE5FA)}
+.db[data-k=EM]{background:linear-gradient(135deg,#FFFFFF,#FCE2E7)}
+
+/* 金色開始按鈕 */
+.start-go{
+  flex:none;width:100%;padding:11px 14px;border-radius:15px;border:1.5px solid #FFEAB3;
+  background:linear-gradient(180deg,#F7CE66 0%,#E59F28 100%);
+  color:#3D2200;font-size:16px;font-weight:900;letter-spacing:.5px;
+  box-shadow:0 8px 20px -4px rgba(235,169,48,.55),0 1px 0 rgba(255,255,255,.7) inset;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.start-go:active{transform:scale(.97);filter:brightness(.96)}
+.donate-dark{
+  flex:none;display:block;text-align:center;text-decoration:none;
+  color:#F2DEC0;font-weight:700;font-size:12px;padding:6px 10px;border-radius:20px;
+  background:rgba(6,24,33,.65);border:1px solid rgba(255,220,150,.28);
+}
+
+/* ---------- 遊戲主畫面 (#s-game) ---------- */
+.hud-top{
+  flex:none;position:relative;display:flex;align-items:center;gap:8px;padding:4px 2px 2px;color:#fff;
+}
+.hud-ecg{
+  position:absolute;left:50px;right:68px;top:16px;height:22px;opacity:.65;pointer-events:none;z-index:0;overflow:hidden;
+}
+.hud-ecg::before{
+  content:"";position:absolute;inset:0 -160px 0 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='22'%3E%3Cpath d='M0 12H58L64 12L69 2L75 21L81 12H160' fill='none' stroke='%2363EBF9' stroke-width='1.8'/%3E%3C/svg%3E") repeat-x;
+  animation:ecg3 2.8s linear infinite;will-change:transform;
+}
+@keyframes ecg3{to{transform:translate3d(-160px,0,0)}}
+.hud-top>*{position:relative;z-index:1}
+.hud-av{
+  width:48px;height:48px;border-radius:50%;border:2.5px solid rgba(154,242,252,.9);
+  box-shadow:0 0 14px rgba(57,208,224,.55);background:#4A9FD3;flex:none;
+}
+.hud-who{flex:1;min-width:0}
+.hud-who b{display:block;font-size:16px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-who span{display:block;font-size:11.5px;color:#C4EFF6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-who .hud-quote{display:block;font-size:10px;color:rgba(210,242,248,.78);margin-top:1px}
+.hud-rm{
+  flex:none;text-align:center;padding:5px 10px;border-radius:12px;
+  background:rgba(15,63,79,.78);border:1px solid rgba(130,232,245,.45);
+  box-shadow:0 4px 12px rgba(0,0,0,.35);line-height:1.1;
+}
+.hud-rm b{display:block;font-size:18px;font-weight:900;color:#fff}
+.hud-rm span{display:block;font-size:10.5px;color:#BDEEF5}
+.ib{
+  width:34px;height:34px;border-radius:11px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);
+  color:#fff;font-size:16px;flex:none;display:grid;place-items:center;
+}
+.ib.off{opacity:.5}
+.tools{
+  position:absolute;right:2px;top:calc(100% + 6px);z-index:12;display:none;gap:7px;padding:7px;
+  background:linear-gradient(135deg,#126B7D,#0A3A47);border:1px solid rgba(130,232,245,.4);
+  border-radius:14px;box-shadow:0 10px 24px -6px rgba(0,0,0,.6);
+}
+.tools.on{display:flex;animation:scr .2s}
+
+.prog{flex:none;height:5px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#39D0E0,#5CE6A0);box-shadow:0 0 8px rgba(92,230,160,.75);transition:width .4s}
+
+.stats{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.st{position:relative;padding:5px 6px 6px;text-align:center;border-radius:13px;contain:layout style}
+.st small{display:flex;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--sub);font-weight:800}
+.st b{display:block;font-size:17px;font-weight:900;line-height:1.15;margin-top:1px}
+.st .t{height:6px;background:#DAE9EE;border-radius:4px;margin-top:3px;overflow:hidden}
+.st .t i{display:block;height:100%;border-radius:4px;transition:width .4s,background .3s}
+.st.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.1)}}
+.st.low{border-color:var(--red);box-shadow:0 0 12px rgba(212,67,91,.45)}
+.st.low b{color:var(--red);animation:blink 1s infinite}
+.st.low .t i{background:var(--red)!important}
+@keyframes blink{50%{opacity:.45}}
+.fl{position:absolute;right:6px;top:-4px;font-weight:900;font-size:14px;pointer-events:none;text-shadow:0 1px 3px #fff;animation:fl 1s forwards}
+@keyframes fl{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+
+.badges-row{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.badges{display:flex;gap:5px;flex-wrap:wrap;align-items:center;flex:1;min-width:0}
+.bdg{
+  font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;
+  background:linear-gradient(180deg,#FFF8E3,#FFE9AF);color:#5A3800;
+  border:1px solid #F3CA6B;box-shadow:0 2px 6px rgba(0,0,0,.25);
+  display:inline-flex;align-items:center;gap:3px;
+}
+.bdg.nurse{background:linear-gradient(180deg,#FFEFF5,#FFD5E5);color:#9B1E4E;border-color:#F4A7C4}
+.bdg.env{background:linear-gradient(180deg,#FFF3DA,#FFE0A3);color:#7B4A00;border-color:#EEBF63}
+.bdg.env.bad{background:linear-gradient(180deg,#FDEAED,#FACBD3);color:#8E1830;border-color:#EB98A7}
+.bdg.combo{background:linear-gradient(180deg,#E6F8EE,#C5F0D9);color:#146840;border-color:#84D8AC}
+.row-quote{font-size:10.5px;color:rgba(216,244,249,.8);white-space:nowrap;flex:none}
+
+/* 主舞台玻璃框 */
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;padding:9px;color:#fff}
+.hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.hd-l{display:flex;align-items:center;gap:6px;min-width:0}
+.tag{font-size:11px;font-weight:900;color:#fff;padding:3px 9px;border-radius:20px;background:rgba(20,143,161,.85);border:1px solid rgba(132,235,246,.45);display:inline-flex;align-items:center;gap:3px;flex:none}
+.tag.r{background:linear-gradient(135deg,#E5566C,#B8304A);border-color:#FFA8B5;animation:pulse 1.2s infinite}
+.tag.p{background:linear-gradient(135deg,#8E6CE0,#6442B8);border-color:#D4C2FF}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(212,67,91,.25)}}
+.hd h3{margin:0;font-size:14.5px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .st-q{font-size:10.5px;color:rgba(206,238,245,.75);flex:none}
+
+/* 2x2 日常情境插畫卡片 */
+.rg{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px}
+.rb{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;padding:0;
+  border-radius:14px;border:1.5px solid rgba(255,255,255,.85);color:var(--ink);text-align:center;
+}
+.rb[data-a=kno]{background:linear-gradient(180deg,#EBF5FD,#D6EAFA)}
+.rb[data-a=ski]{background:linear-gradient(180deg,#E8F8F0,#CEEFE0)}
+.rb[data-a=com]{background:linear-gradient(180deg,#FFF5E3,#FDE5BC)}
+.rb[data-a=sta]{background:linear-gradient(180deg,#EEF2FA,#DCE4F5)}
+.rb-art{flex:1;min-height:0;width:100%;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.6)}
+.rb-art svg{width:100%;height:100%;display:block;object-fit:cover}
+.rb-body{flex:none;padding:5px 6px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rb-tit{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:900;line-height:1.15}
+.rb-ico{
+  width:19px;height:19px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:11px;flex:none;
+}
+.rb[data-a=kno] .rb-ico{background:#2B7BBF}
+.rb[data-a=ski] .rb-ico{background:#2E9E69}
+.rb[data-a=com] .rb-ico{background:#E49B2F}
+.rb[data-a=sta] .rb-ico{background:#5C74B8}
+.rb small{font-size:10.5px;color:var(--sub);line-height:1.2}
+.rb em{
+  font-style:normal;font-size:10.5px;font-weight:900;margin-top:1px;
+  padding:1px 7px;border-radius:10px;background:rgba(255,255,255,.88);border:1px solid rgba(10,71,83,.12);
+}
+.rb em u{text-decoration:none;color:var(--green)}.rb em s{text-decoration:none;color:var(--red)}
+.rb .cbadge{
+  position:absolute;top:5px;right:5px;z-index:2;font-size:10px;font-weight:900;
+  background:linear-gradient(135deg,#F7B733,#E47A2E);color:#fff;padding:2px 6px;border-radius:8px;
+  box-shadow:0 2px 5px rgba(0,0,0,.35);
+}
+
+/* 事件舞台 */
+.evq{
+  flex:none;font-size:clamp(13.5px,3.8vw,15.5px);font-weight:700;line-height:1.5;
+  max-height:36%;overflow:auto;color:#F2FCFE;
+  background:rgba(6,24,33,.45);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 10px;
+}
+.evhint{
+  flex:none;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:10px;
+  background:rgba(255,235,243,.95);color:#9E1E4E;border:1px solid #F4A7C4;
+}
+.chs{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.ch{
+  flex:1;min-height:0;display:flex;align-items:center;gap:8px;text-align:left;padding:5px 9px;
+  font-size:clamp(12px,3.3vw,14px);line-height:1.32;font-weight:600;color:var(--ink);
+  overflow:hidden;border-radius:12px;animation:rise .3s both;
+}
+.ch:nth-child(2){animation-delay:.05s}.ch:nth-child(3){animation-delay:.1s}.ch:nth-child(4){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.ch .k{flex:none;width:23px;height:23px;border-radius:50%;background:linear-gradient(135deg,#17A9BB,#0A6573);color:#fff;font-weight:900;font-size:12px;display:grid;place-items:center}
+.ch .req{display:inline-block;font-size:10.5px;font-weight:900;padding:1px 5px;border-radius:6px;margin-right:4px;background:#EDE7FB;color:#5D38B8;border:1px solid #D1C2F4}
+.ch.ok{background:linear-gradient(180deg,#E6F8EE,#CDEFDC);border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.ch.no{background:linear-gradient(180deg,#FDEAED,#F8D0D7);border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.ch.ok .k{background:var(--green)}.ch.no .k{background:var(--red)}
+.ch.off{opacity:.42;filter:grayscale(.6)}
+
+/* 底部訊息列 */
+.fb{
+  flex:none;height:52px;display:flex;align-items:center;gap:8px;padding:6px 10px;
+  font-size:12px;line-height:1.35;border-left:5px solid var(--teal);text-align:left;width:100%;color:var(--ink);
+}
+.fb span#fb-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;font-weight:600}
+.fb .fb-arr{font-size:14px;color:var(--sub);font-weight:900;flex:none}
+.fb.g{border-left-color:var(--green)}.fb.r{border-left-color:var(--red)}.fb.a{border-left-color:var(--amber)}.fb.p{border-left-color:var(--purple)}
+.fb i{font-style:normal;font-size:16px;flex:none}
+.shake{animation:sk .45s}@keyframes sk{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* 彈窗 / 圖鑑 / 晉升 */
+dialog.sheet{
+  position:fixed;inset:0;width:100%;max-width:480px;height:100%;max-height:100%;margin:0 auto;
+  padding:0;border:none;background:transparent;display:none;align-items:flex-end;z-index:15;color:inherit;
+}
+dialog.sheet[open]{display:flex}
+dialog.sheet::backdrop,dialog.promo-overlay::backdrop{background:rgba(4,20,28,.72)}
+dialog.sheet .in{width:100%;height:78%;margin:0 8px 8px;display:flex;flex-direction:column;padding:12px}
+dialog.sheet h4{margin:0 0 8px;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+.lg{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.45}
+.lg div{padding:6px 8px;background:#F1F8F9;border-radius:8px;border-left:4px solid var(--teal)}
+.lg .g{border-color:var(--green)}.lg .r{border-color:var(--red)}.lg .a{border-color:var(--amber)}.lg .p{border-color:var(--purple)}
+.lg small{color:var(--sub);font-weight:700;margin-right:4px;font-size:11.5px}
+
+.codex-sec{margin-bottom:10px}
+.codex-sec h5{margin:0 0 6px;font-size:13px;color:var(--teal-d);border-bottom:1px solid rgba(14,138,155,.2);padding-bottom:3px}
+.codex-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.c-item{padding:7px 8px;border-radius:10px;background:#F1F8F9;border:1px solid rgba(14,138,155,.2);font-size:11.5px}
+.c-item.done{background:#E8F8F0;border-color:#9ADBB9}
+.c-item.lock{opacity:.55;filter:grayscale(.7)}
+.c-item b{display:block;font-size:12px;margin-bottom:2px}
+dialog.promo-overlay{
+  position:fixed;inset:0;width:100%;max-width:480px;height:100%;max-height:100%;margin:0 auto;
+  border:none;background:transparent;display:none;align-items:center;justify-content:center;z-index:16;padding:18px;color:inherit;
+}
+dialog.promo-overlay[open]{display:flex;animation:scr .25s}
+.promo-box{width:100%;padding:18px 16px;text-align:center;display:flex;flex-direction:column;gap:10px;color:var(--ink)}
+.promo-box .pbig{font-size:44px;line-height:1}
+.promo-box h3{margin:0;font-size:19px;font-weight:900;color:#0A5F6C}
+.promo-box p{margin:0;font-size:13px;line-height:1.55;color:var(--sub)}
+.promo-box .prew{background:#EAF6F8;border:1px solid rgba(14,138,155,.25);border-radius:12px;padding:8px;font-size:12.5px;font-weight:700;color:var(--ink)}
+
+/* 考試 */
+.segs{flex:none;display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.segs i{height:9px;border:none;border-radius:5px;background:rgba(255,255,255,.2)}
+.segs i.c{background:var(--green)}.segs i.w{background:var(--red)}.segs i.n{background:var(--gold)}
+.buff{flex:none;font-size:12px;font-weight:700;padding:6px 8px;border-radius:10px;background:#FFF3DC;border:1.5px solid var(--amber);color:#7A4E00;line-height:1.4}
+.buff.warn{background:#FCE3E7;border-color:var(--red);color:#8C1F33}
+.intro{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:14px;text-align:center}
+.intro .big{font-size:44px;line-height:1}
+.intro h2{margin:0;font-size:19px;font-weight:900}
+.intro p{margin:0;font-size:13px;line-height:1.55;color:var(--sub)}
+.intro .bx{width:100%;background:#F1F8F9;border:1px solid rgba(14,138,155,.2);border-radius:12px;padding:8px 10px;font-size:12px;text-align:left;line-height:1.6}
+.go{width:100%;padding:12px;background:linear-gradient(180deg,#F7CE66,#E59F28);color:#3D2200;font-size:16px;font-weight:900;border:1px solid #FFEAB3;border-radius:14px;box-shadow:0 6px 16px -4px rgba(235,169,48,.5)}
+
+/* 結局 */
+#s-res.fail{background:linear-gradient(180deg,#2C3E4A,#1D2932)}
+#cardimg{flex:1;min-height:0;width:100%;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.hint{flex:none;text-align:center;color:#E8F8FB;font-size:12px;font-weight:700}
+.rbtn{flex:none;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.rbtn button{padding:10px 2px;font-size:13px;font-weight:900;border-radius:14px}
+#cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+
+/* 底部版權列 */
+#credit{
+  position:absolute;left:0;right:0;bottom:0;height:24px;z-index:10;
+  display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;
+  font-size:11px;font-weight:700;color:rgba(218,242,248,.86);
+  background:rgba(5,20,28,.82);border-top:1px solid rgba(255,255,255,.12);
+  -webkit-user-select:auto;user-select:auto;
+}
+#credit a{color:#7CE8F5;font-weight:900;text-decoration:none;margin:0 3px}
+
+@media (max-width:380px){
+  .ib{width:32px;height:32px;font-size:15px}
+  .hud-av{width:42px;height:42px}
+  .hud-who b{font-size:15px}
+  .hud-rm{padding:4px 8px}.hud-rm b{font-size:16px}
+  .screen{padding:6px 8px 8px}
+  .hero h1{font-size:26px}
+}
+@media (max-height:720px){
+  .hero{padding:4px 4px 2px}
+  .hero h1{font-size:25px}
+  .hero-q-l,.hero-q-r{display:none}
+  .role-card{padding:6px 8px}
+  .gb{width:60px}.gb canvas{width:46px;height:46px}
+  .tb{padding:5px 7px}
+  .db{padding:5px 24px 5px 7px}.db .poetic{display:none}
+  .start-go{padding:9px;font-size:15px}
+  .rb-body{padding:4px 5px}
+  .rb small{display:none}
+  .fb{height:46px}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-ecg::before,.hud-ecg::before,.st.low b,.tag.r{animation:none}
+  .screen.on,.ch,.tools.on,dialog.promo-overlay[open]{animation:none}
+}
+/* 商業級強化：疲勞暗角、警示光暈、考場計時、技能、商店、桌面雙欄 */
+#app.tired::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 60px rgba(180,24,48,.45)}
+.stage.alert-glow{border-color:rgba(229,86,108,.65);box-shadow:0 0 28px rgba(212,67,91,.3),0 12px 28px -8px rgba(2,14,20,.65)}
+.money-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.money-pill{font-size:11.5px;font-weight:900;padding:3px 10px;border-radius:20px;background:rgba(255,234,179,.16);border:1px solid rgba(247,206,102,.48);color:#FFE8A6;display:inline-flex;align-items:center;gap:4px}
+.shop-trigger{font-size:11.5px;font-weight:900;padding:3px 10px;border-radius:20px;background:linear-gradient(135deg,#1894A8,#0E6373);border:1px solid rgba(130,232,245,.55);color:#fff}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shop-item{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:12px;background:#F2F9FB;border:1.5px solid rgba(14,138,155,.22);text-align:left;color:var(--ink)}
+.shop-item b{font-size:13px;font-weight:900}
+.shop-item small{font-size:11px;color:var(--sub);line-height:1.35;flex:1}
+.shop-item .price{font-size:11.5px;font-weight:900;color:#B97D19;margin-top:2px}
+.ex-timer{flex:none;height:6px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}
+.ex-timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5CE6A0,#F5C84C);transition:width .25s linear}
+.ex-timer.urg i{background:linear-gradient(90deg,#FF6B81,#D4435B)}
+.ex-skills{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sk-btn{font-size:11px;font-weight:800;padding:5px 6px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(130,232,245,.4);color:#E8FBFF;display:flex;align-items:center;justify-content:center;gap:4px}
+.sk-btn[disabled]{opacity:.38;pointer-events:none}
+.ekg-card{flex:none;background:#06171E;border:1px solid rgba(66,245,155,.35);border-radius:10px;padding:5px 8px;display:flex;align-items:center;gap:8px;font-size:11px;color:#62F5AC;font-weight:700}
+.ekg-card svg{width:110px;height:24px;flex:none}
+.epilogue-box{flex:none;padding:9px 12px;font-size:12px;line-height:1.5;color:var(--ink);text-align:left}
+.epilogue-box b{display:block;font-size:13px;color:#0A5F6C;margin-bottom:2px}
+.tab-row{display:flex;gap:6px;margin-bottom:8px}
+.tab-btn{flex:1;padding:6px 8px;border-radius:10px;font-size:12px;font-weight:900;background:#E6F2F6;color:var(--sub);border:1px solid rgba(14,138,155,.2)}
+.tab-btn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.vol-row{display:flex;flex-direction:column;gap:10px;padding:6px 2px;font-size:13px;font-weight:700;color:var(--ink)}
+.vol-row label{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vol-row input[type=range]{flex:1;accent-color:var(--teal)}
+.db.locked-pro{opacity:.78;filter:grayscale(.35)}
+.tb.locked-trait{opacity:.6;filter:grayscale(.6)}
+@media (min-width:900px){
+  #app{max-width:960px}
+  #s-start.on{display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:auto auto auto 1fr auto;column-gap:16px;align-content:start;padding:16px 20px 32px}
+  #s-start .hero{grid-column:1;grid-row:1}
+  #s-start .role-card{grid-column:1;grid-row:2}
+  #s-start .start-go{grid-column:1;grid-row:3;margin-top:4px}
+  #s-start .donate-dark{grid-column:1;grid-row:4;align-self:start}
+  #s-start .sect-w:nth-of-type(1){grid-column:2;grid-row:1;align-self:end}
+  #s-start .tlist{grid-column:2;grid-row:2}
+  #s-start .sect-w:nth-of-type(2){grid-column:2;grid-row:3;align-self:end}
+  #s-start .dg{grid-column:2;grid-row:4}
+  #s-game.on{display:grid;grid-template-columns:340px 1fr;grid-template-rows:auto auto auto auto auto 1fr;column-gap:14px;padding:14px 18px 32px}
+  #s-game .hud-top{grid-column:1;grid-row:1}
+  #s-game .prog{grid-column:1;grid-row:2}
+  #s-game .stats{grid-column:1;grid-row:3;grid-template-columns:1fr 1fr}
+  #s-game .badges-row{grid-column:1;grid-row:4}
+  #s-game .money-bar{grid-column:1;grid-row:5}
+  #s-game .fb{grid-column:1;grid-row:6;align-self:end;height:auto;min-height:64px}
+  #s-game .stage{grid-column:2;grid-row:1 / span 6}
+  #s-exam.on,#s-res.on{padding:14px 18px 32px}
+  #s-exam .stage,#s-exam .intro,#s-res #cardimg{max-width:680px;margin-left:auto;margin-right:auto;width:100%}
+  #s-res .epilogue-box,#s-res .rbtn,#s-res .donate-dark{max-width:680px;margin-left:auto;margin-right:auto;width:100%}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- 開始 -->
+<section id="s-start" class="screen on">
+  <div class="hero">
+    <button class="codex-btn" id="b-codex">🏆 履歷圖鑑</button>
+    <div class="hero-q-l hand">每一個選擇<br>都讓你更靠近<br>成為更好的醫師</div>
+    <div class="hero-q-r hand">守住生命<br>也守住初心</div>
+    <div class="hero-title-wrap">
+      <i class="hero-ecg"></i>
+      <span class="hero-small">我的</span>
+      <h1>主治醫師之路</h1>
+    </div>
+    <div class="hero-sub">住院醫師模擬器・養成、職場兩難、臨床急救到專科考試</div>
+  </div>
+
+  <div class="role-card px">
+    <div class="card-hd"><span>👤 建立你的醫師角色</span><span class="r hand">不同的選擇，相同的熱血</span></div>
+    <div class="setup-row">
+      <div class="gsel" id="gsel"></div>
+      <div class="name-box">
+        <label for="inp-name">醫師姓名</label>
+        <div class="inp-wrap">
+          <input id="inp-name" maxlength="8" placeholder="例如：菜鳥阿明" autocomplete="off">
+          <span class="pen">✎</span>
+        </div>
+        <div class="name-tip hand">從菜鳥開始，書寫屬於你的醫學故事。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sect-w"><span>📋 選擇醫師特質（影響策略與大考）</span><small class="hand">你的個性，會決定你的醫師之路</small></div>
+  <div class="tlist" id="tlist"></div>
+
+  <div class="sect-w"><span>🩺 選擇受訓專科（決定年限與考題）</span><small class="hand">在專業中找到熱愛，在臨床裡看見意義</small></div>
+  <div class="dg" id="dg"></div>
+
+  <button class="start-go" id="b-start-go">🚀 開始住院醫師生涯 &gt;</button>
+  <a class="donate-dark" href="https://p.ecpay.com.tw/121D7E4" target="_blank" rel="noopener">☕ 抖內一杯咖啡支持開發者 &gt;</a>
+</section>
+
+<!-- 遊戲 -->
+<section id="s-game" class="screen">
+  <div class="hud-top">
+    <i class="hud-ecg"></i>
+    <canvas class="hud-av" id="hud-av" width="96" height="96"></canvas>
+    <div class="hud-who">
+      <b id="hud-name"></b>
+      <span id="hud-dept"></span>
+      <span class="hud-quote hand">每一次的選擇，都讓我更接近理想的醫師。</span>
+    </div>
+    <div class="hud-rm"><b id="hud-r">R1</b><span>第 <i id="hud-m" style="font-style:normal;font-weight:900">1</i> 月</span></div>
+    <button class="ib" id="b-menu" aria-label="選單"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></svg></button>
+    <div class="tools" id="tools">
+      <button class="ib" id="b-mute" aria-label="音效">🔊</button>
+      <button class="ib" id="b-music" aria-label="背景音樂">🎵</button>
+      <button class="ib" id="b-audio" aria-label="音量設定">🎚️</button>
+      <button class="ib" id="b-log" aria-label="日誌">📋</button>
+      <button class="ib" id="b-reset" aria-label="重來">↻</button>
+    </div>
+  </div>
+
+  <div class="prog"><i id="prog"></i></div>
+
+  <div class="stats">
+    <div class="st px"><small>🧠 知識</small><b id="v-kno">50</b><div class="t"><i id="t-kno" style="background:var(--blue)"></i></div></div>
+    <div class="st px"><small>🖐️ 技術</small><b id="v-ski">50</b><div class="t"><i id="t-ski" style="background:var(--green)"></i></div></div>
+    <div class="st px"><small>💬 溝通</small><b id="v-com">50</b><div class="t"><i id="t-com" style="background:var(--amber)"></i></div></div>
+    <div class="st px" id="st-sta"><small>💪 體力</small><b id="v-sta">100</b><div class="t"><i id="t-sta" style="background:var(--red)"></i></div></div>
+  </div>
+
+  <div class="badges-row">
+    <div class="badges" id="badges"></div>
+    <span class="row-quote hand">基礎打穩，才能走得更遠。</span>
+  </div>
+  <div class="money-bar">
+    <span class="money-pill" id="hud-money">💰 $0</span>
+    <button class="shop-trigger" id="b-shop">🏪 醫院福利社</button>
+  </div>
+
+  <div class="stage glass-dark" id="stage">
+    <div id="p-routine" style="display:flex;flex-direction:column;gap:7px;flex:1;min-height:0">
+      <div class="hd">
+        <div class="hd-l"><span class="tag" id="r-stage-tag">📋 日常排程</span><h3 id="r-title">這個月怎麼安排？</h3></div>
+        <span class="st-q hand">平凡的日常，累積不平凡的未來。</span>
+      </div>
+      <div class="rg">
+        <button class="btn rb" data-a="kno">
+          <div class="rb-art" id="art-kno"></div>
+          <div class="rb-body">
+            <div class="rb-tit"><span class="rb-ico">📖</span><b id="rb-t-kno">狂讀 Paper</b></div>
+            <small id="rb-d-kno">知識大增，熬夜傷身</small>
+            <em id="rb-e-kno">知識<u>+5</u>　體力<s>-15</s></em>
+          </div>
+        </button>
+        <button class="btn rb" data-a="ski">
+          <div class="rb-art" id="art-ski"></div>
+          <div class="rb-body">
+            <div class="rb-tit"><span class="rb-ico">🩺</span><b id="rb-t-ski">留守練技術</b></div>
+            <small id="rb-d-ski">急救室、刀房磨練</small>
+            <em id="rb-e-ski">技術<u>+5</u>　體力<s>-20</s></em>
+          </div>
+        </button>
+        <button class="btn rb" data-a="com">
+          <div class="rb-art" id="art-com"></div>
+          <div class="rb-body">
+            <div class="rb-tit"><span class="rb-ico">☕</span><b id="rb-t-com">請護理站喝飲料</b></div>
+            <small id="rb-d-com">建立人脈與應援</small>
+            <em id="rb-e-com">溝通<u>+5</u>　體力<s>-5</s></em>
+          </div>
+        </button>
+        <button class="btn rb" data-a="sta">
+          <div class="rb-art" id="art-sta"></div>
+          <div class="rb-body">
+            <div class="rb-tit"><span class="rb-ico">🛏️</span><b id="rb-t-sta">回宿舍補眠</b></div>
+            <small id="rb-d-sta">體力回血，學理荒廢</small>
+            <em id="rb-e-sta">體力<u>+35</u>　知識<s>-2</s></em>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div id="p-event" style="display:none;flex-direction:column;gap:7px;flex:1;min-height:0">
+      <div class="hd"><span class="tag r" id="ev-tag">⚠️ 臨床突發事件</span></div>
+      <div class="ekg-card" id="ev-vis" style="display:none"></div>
+      <div class="evq" id="ev-q"></div>
+      <div class="evhint" id="ev-hint" style="display:none"></div>
+      <div class="chs" id="ev-ch"></div>
+    </div>
+  </div>
+
+  <button class="fb px" id="fb"><i aria-hidden="true">🏥</i><span id="fb-t" aria-live="polite">報到成功，開始你的住院醫師生涯。</span><span class="fb-arr" aria-hidden="true">&gt;</span></button>
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title"><div class="in px"><h4 id="sheet-title"><span>📋 值班交班日誌</span><button class="ib" id="b-close" aria-label="關閉日誌" style="background:var(--red);width:28px;height:28px">✕</button></h4><div class="lg" id="lg"></div></div></dialog>
+  <dialog class="promo-overlay" id="promo" aria-labelledby="p-title"><div class="promo-box px"><div class="pbig" id="p-ico" aria-hidden="true">🎖️</div><h3 id="p-title">年資晉升！</h3><p id="p-desc"></p><div class="prew" id="p-rew"></div><button class="go" id="p-ok">繼續前進</button></div></dialog>
+</section>
+
+<!-- 考試 -->
+<section id="s-exam" class="screen">
+  <div class="hud-top">
+    <i class="hud-ecg"></i>
+    <span style="font-size:28px">🎓</span>
+    <div class="hud-who"><b>專科醫師甄審大考</b><span id="ex-sub"></span></div>
+    <button class="ib" id="b-mute2" aria-label="音效">🔊</button>
+    <button class="ib" id="b-music2" aria-label="背景音樂">🎵</button>
+  </div>
+  <div class="intro px" id="ex-intro">
+    <div class="big">📝</div>
+    <h2>結訓！晉升主治醫師的最後一關</h2>
+    <p id="ex-p"></p>
+    <div class="bx" id="ex-buff"></div>
+    <button class="go" id="ex-go">進入考場</button>
+  </div>
+  <div id="ex-qa" style="display:none;flex:1;min-height:0;flex-direction:column;gap:8px">
+    <div class="segs" id="segs"></div>
+    <div class="ex-timer" id="ex-tbox"><i id="ex-tbar"></i></div>
+    <div class="stage glass-dark">
+      <div class="hd"><span class="tag">第 <span id="q-n">1</span> / 20 題</span><span id="q-time" style="font-size:12px;font-weight:900;color:#FFE8A6">⏱️ 25s</span><span style="font-size:12.5px;font-weight:900;color:#72F0B0">答對 <span id="q-s">0</span></span></div>
+      <div class="buff" id="q-buff" style="display:none"></div>
+      <div class="ekg-card" id="q-vis" style="display:none"></div>
+      <div class="evq" id="q-t" style="max-height:36%"></div>
+      <div class="ex-skills" id="ex-skills"></div>
+      <div class="chs" id="q-o"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 結局 -->
+<section id="s-res" class="screen">
+  <canvas id="cf"></canvas>
+  <img id="cardimg" alt="結訓證書">
+  <div class="epilogue-box px" id="res-epilogue"></div>
+  <div class="hint">長按證書圖片即可儲存到相簿</div>
+  <a class="donate-dark" href="https://p.ecpay.com.tw/121D7E4" target="_blank" rel="noopener">☕ 抖內一杯咖啡支持開發者</a>
+  <div class="rbtn">
+    <button class="btn" id="r-save">💾 儲存證書</button>
+    <button class="btn" id="r-copy">📋 複製戰報</button>
+    <button class="btn" id="r-again" style="background:linear-gradient(180deg,#F7CE66,#E59F28);color:#3D2200">🔄 重新報到</button>
+  </div>
+</section>
+
+<!-- 履歷圖鑑彈窗 -->
+<dialog class="sheet" id="codex-sheet" aria-labelledby="codex-title">
+  <div class="in px">
+    <h4 id="codex-title"><span>🏆 醫師生涯履歷與圖鑑</span><button class="ib" id="b-codex-close" aria-label="關閉履歷圖鑑" style="background:var(--red);width:28px;height:28px">✕</button></h4>
+    <div class="tab-row">
+      <button class="tab-btn on" id="tab-codex">🎖️ 稱號與專科</button>
+      <button class="tab-btn" id="tab-cases">🩺 臨床病例手冊</button>
+    </div>
+    <div class="lg" id="codex-body"></div>
+  </div>
+</dialog>
+
+<!-- 醫院福利社彈窗 -->
+<dialog class="sheet" id="shop-dialog" aria-labelledby="shop-title">
+  <div class="in px" style="height:auto;max-height:76%">
+    <h4 id="shop-title"><span>🏪 醫院福利社・值班補給</span><button class="ib" id="b-shop-close" aria-label="關閉福利社" style="background:var(--red);width:28px;height:28px">✕</button></h4>
+    <div style="font-size:12px;font-weight:800;color:#B97D19;margin-bottom:8px" id="shop-bal">可用津貼：$0</div>
+    <div class="shop-grid" id="shop-grid"></div>
+  </div>
+</dialog>
+
+<!-- 音量設定彈窗 -->
+<dialog class="promo-overlay" id="audio-dialog" aria-labelledby="audio-title">
+  <div class="promo-box px" style="text-align:left">
+    <h3 id="audio-title" style="display:flex;justify-content:space-between;align-items:center"><span>🎚️ 音訊與混音設定</span><button class="ib" id="b-audio-close" aria-label="關閉音訊設定" style="background:var(--red);width:28px;height:28px;font-size:14px">✕</button></h3>
+    <div class="vol-row">
+      <label>🎵 背景音樂 <input type="range" id="vol-bgm" min="0" max="100" value="55"><span id="vol-bgm-t">55%</span></label>
+      <label>🔊 互動音效 <input type="range" id="vol-sfx" min="0" max="100" value="100"><span id="vol-sfx-t">100%</span></label>
+    </div>
+  </div>
+</dialog>
+
+<!-- 商業版解鎖彈窗 -->
+<dialog class="promo-overlay" id="unlock-dialog" aria-labelledby="unlock-title">
+  <div class="promo-box px">
+    <div class="pbig" aria-hidden="true">👑</div>
+    <h3 id="unlock-title">解鎖《主治醫師之路》完整版</h3>
+    <p>試玩版免費開放「內科」與「外科」。輸入完整版序號即可永久解鎖全專科、神經外科隱藏路線與進階特質！</p>
+    <div class="inp-wrap"><input id="inp-license" placeholder="輸入序號（測試碼：VSGAME-PRO-2026）" autocomplete="off"></div>
+    <div style="display:flex;gap:8px;width:100%">
+      <button class="btn" id="b-unlock-cancel" style="flex:1;padding:10px;font-weight:800">稍後再說</button>
+      <button class="go" id="b-unlock-ok" style="flex:1.4;padding:10px;font-size:14px">立即啟用</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="credit"></div>
+</div>
+
+<script>
+const deptCache = new Map();
+function loadDeptScript(k) {
+  if (window.__VS_DB && window.__VS_DB[k]) return Promise.resolve(window.__VS_DB[k]);
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = `./data/${k}.js`;
+    s.onload = () => (window.__VS_DB && window.__VS_DB[k]) ? resolve(window.__VS_DB[k]) : reject(new Error('題庫格式錯誤：' + k));
+    s.onerror = () => reject(new Error('無法載入題庫：' + k));
+    document.head.appendChild(s);
+  });
+}
+function loadDeptData(k) {
+  if (deptCache.has(k)) return deptCache.get(k);
+  const p = (location.protocol === 'file:'
+    ? loadDeptScript(k)
+    : fetch(`./data/${k}.json`).then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).catch(() => loadDeptScript(k))
+  ).catch(err => {
+    deptCache.delete(k);
+    throw err;
+  });
+  deptCache.set(k, p);
+  return p;
+}
+
+/* ---------- 職場與人生兩難事件庫 ---------- */
+const LIFE_EVENTS = [
+  {q:'主治醫師 (V.S.) 下週要出國開國際研討會，臨時問你要不要幫他把一份棘手的 Review Paper 趕出來，但這個月你已經排了 8 班大夜。',opts:[
+    {t:'硬著頭皮接下，熬夜爆肝寫完',eff:{kno:12,sta:-25,com:3},flag:'paper_hero',msg:'論文順利投稿！主治對你刮目相看，但黑眼圈深到像熊貓。'},
+    {t:'委婉說明目前值班負荷，改為協助整理病例數據',eff:{kno:5,com:6,sta:-8},msg:'進退得宜！主治理解你的難處，也欣賞你的負責任。'},
+    {t:'專心顧好病房病人，直接推辭並去補眠',eff:{ski:4,sta:10,com:-4},msg:'病人照顧得很穩，但主治默默把機會交給了隔壁的同梯。'}]},
+  {q:'半夜護理站大廳傳來爭吵聲，家屬情緒激動質疑「住院三天怎麼還沒退燒」，值班護理師向你投來求救眼神。',opts:[
+    {t:'拿出圖表耐心衛教病程與檢驗結果（需 溝通≥65）',req:{com:65},eff:{com:10,kno:3,sta:-10},flag:'good_comm',msg:'家屬聽完頻頻道謝，護理師事後偷偷請你吃宵夜！'},
+    {t:'陪著護理師一起傾聽安撫，並承諾明早請主治再說明',eff:{com:6,sta:-12},msg:'成功降溫現場氣氛，團隊向心力上升。'},
+    {t:'照本宣科念了一堆英文醫學名詞就轉身回值班室',eff:{kno:2,com:-10,sta:-4},flag:'complaint',msg:'家屬感覺被敷衍，隔天投書院長信箱⋯⋯'}]},
+  {q:'同梯的住院醫師夥伴躲在茶水間偷哭，說自己連續被電、病歷寫不完，萌生退訓念頭。',opts:[
+    {t:'請他喝手搖飲並幫忙分擔兩床出院病摘',eff:{com:9,ski:3,sta:-15},flag:'ally',msg:'夥伴重拾信心！你們結下深厚的革命情感。'},
+    {t:'拍拍肩膀分享自己剛進來時的糗事安慰他',eff:{com:5,sta:-5},msg:'你的陪伴讓他好過許多，大家一起撐下去！'},
+    {t:'各自保重，先回去把自己的交班整理完',eff:{kno:3,sta:5,com:-3},msg:'你保住了自己的睡眠，但走廊上彼此的對話變少了。'}]},
+  {q:'醫院評鑑將至，各科都在瘋狂補齊病歷與衛教紀錄，科主任希望有人出來統整全科的評鑑資料夾。',opts:[
+    {t:'主動扛下總整理，建立標準化範本（需 知識≥70）',req:{kno:70},eff:{kno:6,com:8,sta:-16},msg:'你的表格太神了！評鑑委員大讚，全科都欠你一個人情。'},
+    {t:'只把自己的病歷徹底檢查補齊',eff:{kno:4,sta:-6},msg:'安全下莊，沒被評鑑委員抓到缺失。'},
+    {t:'邊寫邊抱怨，隨便交差應付過去',eff:{com:-8,sta:4},msg:'被總醫師點名重改，心情更煩躁了。'}]},
+  {q:'你在外院當醫美或健康講座的同學傳訊息問你：「週末要不要來幫忙站台做衛教直播？車馬費很香喔！」',opts:[
+    {t:'答應接下！練口才兼認識跨界人脈',eff:{com:8,sta:-10,kno:-2},flag:'slash_life',msg:'直播反應超熱烈！你發現自己頗有鏡頭緣與群眾魅力。'},
+    {t:'婉拒邀約，留在醫院多跟幾台急救或手術',eff:{ski:8,sta:-14},msg:'技術又更紮實了，學長稱讚你很沉得住氣。'},
+    {t:'在家好好睡覺追劇，週末就是要徹底放空',eff:{sta:20},msg:'充飽電回歸！有時候遠離醫院才是走得更遠的秘訣。'}]},
+  {q:'實習醫學生 (Intern/PGY) 不小心開錯醫囑劑量，還好在給藥前被藥師攔下，但護理長要求一個交代。',opts:[
+    {t:'一肩扛起督導責任，事後私下帶學弟妹重溫藥物計算',eff:{com:9,kno:4,sta:-10},flag:'good_mentor',msg:'學弟妹感動到不行，護理長也肯定你的擔當。'},
+    {t:'照實回報系統誤差並加強雙重核對流程',eff:{kno:5,com:3,sta:-6},msg:'建立了更安全的給藥防護網，標準的醫療品質思維。'},
+    {t:'當眾把學弟妹罵了一頓撇清關係',eff:{com:-9,sta:-3},msg:'學弟妹嚇到不敢問問題，團隊氣氛降到冰點。'}]},
+  {q:'某個連假前夕，急診塞爆，剛好又有一位重病老伯沒家屬陪伴，一直拉著你的白袍問「我是不是好不了了」。',opts:[
+    {t:'拉張椅子坐下來，陪他聊五分鐘聽他說故事',eff:{com:10,sta:-10},flag:'warm_doc',msg:'老伯眼眶泛紅道謝，這五分鐘讓你想起當初念醫學系的初衷。'},
+    {t:'請社工師與護理師協助安撫，自己趕緊回去開醫囑',eff:{com:4,ski:4,sta:-6},msg:'善用跨團隊資源，兼顧了效率與病患心理需求。'},
+    {t:'口頭安撫一句「沒事的」就急忙跑去處理下一床',eff:{ski:5,com:-3,sta:-5},msg:'救回了其他危急病人，但心裡總覺得有點酸酸的。'}]},
+  {q:'醫學會年會即將開放壁報論文 (Poster) 投稿，只要入選就能公假兩天去外縣市參訪。',opts:[
+    {t:'精挑一個罕見個案，熬夜查文獻寫成英文摘要（需 知識≥75）',req:{kno:75},eff:{kno:10,com:4,sta:-14},flag:'paper_hero',msg:'成功入選口頭報告！公假兩天兼刷爆學術履歷。'},
+    {t:'跟同學合掛一篇小研究分擔工作量',eff:{kno:5,com:5,sta:-8},msg:'順利過關！大家一起去外縣市吃美食放鬆。'},
+    {t:'太累了直接放棄，把假留給補休',eff:{sta:15},msg:'看著同學去吃大餐雖然有點羨慕，但睡飽真香。'}]},
+  {q:'病房突然同時來了三個緊急狀況：A床喘起來、B床家屬要求馬上出院、C床點滴漏針。',opts:[
+    {t:'先衝A床評估生命徵象，同時請護理站先安撫B床與重打C床（需 技術≥65）',req:{ski:65},eff:{ski:9,com:5,sta:-14},msg:'完美檢傷分流！展現出準主治醫師的冷靜大局觀。'},
+    {t:'自己一個人手忙腳亂三邊跑，全部自己來',eff:{ski:4,sta:-20,com:2},msg:'雖然都處理完了，但你差點在走廊上缺氧。'},
+    {t:'先把家屬打發走再去看病人',eff:{com:-6,ski:-4,sta:-8},msg:'A床差點延誤處置，被值班主治念了一頓。'}]},
+  {q:'護理師節快到了，大家正在討論要不要合資買點心慰勞辛苦的病房護理團隊。',opts:[
+    {t:'主動揪團還手寫卡片，大家一起吃雞排喝珍奶',eff:{com:10,sta:-5},msg:'整個護理站氣氛超嗨！接下來幾個月大家對你特別照顧。'},
+    {t:'低調出錢合買一盒禮盒放休息室',eff:{com:5,sta:-2},msg:'禮多人不怪，護理長微笑點頭致意。'},
+    {t:'最近荷包太緊又忙，假裝沒看到群組訊息',eff:{com:-6},msg:'有點可惜，錯過了拉近團隊距離的好機會。'}]},
+  {q:'健保審查委員隨機抽審你上個月開立的高價抗生素與檢查，要求提出補件說明。',opts:[
+    {t:'引用最新國際指引與培養報告寫成兩頁申覆（需 知識≥70）',req:{kno:70},eff:{kno:8,com:4,sta:-12},msg:'健保核刪完美申覆成功！科主任大讚你的病歷寫作功力。'},
+    {t:'請教總醫師寫法並照實補充臨床紀錄',eff:{kno:4,com:2,sta:-6},msg:'順利補件過關，學到了寶貴的健保申報實務。'},
+    {t:'懶得寫說明直接認賠被核刪',eff:{com:-4,sta:4},msg:'科內績效被扣了一筆，月底晨會被點名檢討。'}]},
+  {q:'凌晨三點值班室電話響起，跨科病房請求緊急會診一位術後突然意識改變的病患。',opts:[
+    {t:'立刻衝過去評估 ABC、抽 ABG 並協助轉入 ICU（需 技術≥70）',req:{ski:70},eff:{ski:10,com:5,sta:-16},msg:'及時發現肺栓塞！他科主治隔天特別寫感謝卡給你們科主任。'},
+    {t:'先請對方護理師量生命徵象並開初步抽血，自己趕去查看',eff:{ski:5,sta:-10},msg:'按部就班完成會診，安全穩妥。'},
+    {t:'在電話裡口頭敷衍說「明早再排檢查」',eff:{com:-8,ski:-4},flag:'complaint',msg:'病患半夜惡化插管，隔天在全院 M&M 死亡與併發症討論會被電爆⋯⋯'}]},
+  {q:'一位網紅病患住院期間開直播抱怨病房太吵，並把你查房的背影拍進去。',opts:[
+    {t:'禮貌且堅定地說明醫療隱私規範，私下協調換單人病房',eff:{com:10,sta:-8},flag:'good_comm',msg:'網紅事後發限動大讚醫師超溫柔又專業！'},
+    {t:'請醫院公關室與護理長出面協助處理',eff:{com:4,sta:-4},msg:'交給專業團隊降溫，危機順利解除。'},
+    {t:'當場怒吼叫他把手機收起來',eff:{com:-10,sta:-6},flag:'complaint',msg:'影片被剪輯上傳社群炎上，公關危機連燒三天。'}]},
+  {q:'醫院舉辦跨院區臨床技能競賽 (OSCE)，科裡要派一位住院醫師代表出賽。',opts:[
+    {t:'主動報名並利用下班時間瘋狂練習縫合與插管',eff:{ski:12,kno:4,sta:-18},msg:'奪得全院優勝！獎金跟榮譽都入袋。'},
+    {t:'擔任同梯選手的模擬考官陪練',eff:{com:6,kno:5,sta:-8},msg:'教學相長，自己的基礎流程也更熟練了。'},
+    {t:'把機會讓給別人，自己準時下班休息',eff:{sta:14},msg:'雖然沒拿獎，但這個月睡眠品質超好。'}]},
+  {q:'月底值班表出來，你發現自己被排到「除夕夜＋大年初一」連值 48 小時，同梯卻剛好休假。',opts:[
+    {t:'咬牙扛下來，還買了年糕分送給一起留守的護理師',eff:{com:12,ski:4,sta:-18},flag:'warm_doc',msg:'除夕夜急診室雖然忙碌，但大家的革命情感讓值班室變得好溫暖。'},
+    {t:'找總醫師溝通協調，合理拆成一天一班',eff:{com:5,sta:-6},msg:'理性爭取權益，既顧及排班公平也保留了體力。'},
+    {t:'在匿名醫師論壇發文大罵排班不公',eff:{com:-8,sta:2},msg:'雖然舒壓了，但其實大家都知道是誰發的，氣氛有點尷尬。'}]},
+  {q:'一位末期癌症病患家屬意見分歧，大兒子堅持插管急救到底，小女兒哭著希望讓爸爸安寧善終。',opts:[
+    {t:'召開家庭會議，邀請安寧共照師一起傾聽引導共識（需 溝通≥75）',req:{com:75},eff:{com:12,kno:4,sta:-12},flag:'warm_doc',msg:'家屬在眼淚中達成和解，病患平靜走完最後一程。'},
+    {t:'請主治醫師與社工師出面主持家庭會議',eff:{com:6,sta:-6},msg:'借重資深團隊經驗，順利完成醫療決策。'},
+    {t:'丟下一張 DNR 同意書叫家屬自己討論好再簽',eff:{com:-9,sta:-2},msg:'家屬在走廊吵成一團，你深刻體會到醫療不只是開藥。'}]},
+  {q:'藥廠業務中午帶了超豪華便當來科內舉辦新藥衛教演講，並暗示可以贊助出國機票。',opts:[
+    {t:'只吃便當並嚴守醫療倫理，開藥完全依據實證指引',eff:{kno:6,com:3,sta:-4},msg:'守住醫師專業底線，藥學部與主任都十分敬重你。'},
+    {t:'趁機仔細閱讀新藥第三期臨床試驗數據並提問',eff:{kno:9,sta:-6},msg:'問倒了現場講者，展現紮實的實證醫學功力！'},
+    {t:'來者不拒，完全照業務推薦改開昂貴新藥',eff:{kno:-4,com:-5},msg:'藥委會審查時被質疑處方合理性，差點吃上處分。'}]},
+  {q:'某位 R1 學弟在急診縫合傷口手一直抖，病人家屬在旁邊盯著看越看越緊張。',opts:[
+    {t:'戴上手套站在他身旁輕聲指導「手腕放鬆，我幫你扶著」',eff:{com:8,ski:6,sta:-10},flag:'good_mentor',msg:'學弟順利縫出超漂亮的一針！你看見了自己當年被學長救贖的影子。'},
+    {t:'直接接手三分鐘縫完打發病人走',eff:{ski:4,sta:-6,com:-2},msg:'效率極高，但學弟站在旁邊顯得有些失落。'},
+    {t:'當場大聲糾正他「這樣縫會留疤！」',eff:{com:-8,sta:-4},msg:'家屬嚇到要求換醫師，氣氛瞬間僵硬。'}]},
+  {q:'醫院導入全新 AI 輔助判讀系統與電子病歷介面，全科只有老教授們完全不會用。',opts:[
+    {t:'製作一份圖文並茂的「三分鐘懶人包」教學傳到科群組',eff:{com:10,kno:4,sta:-10},msg:'全科主治醫師把你當救星！以後有好康研究都優先找你。'},
+    {t:'默默把自己的介面調到最順手就好',eff:{kno:3,sta:-2},msg:'你的打病歷速度提升了 20%。'},
+    {t:'跟著一起抱怨新系統難用',eff:{com:-3,sta:2},msg:'抱怨完還是得繼續寫病歷⋯⋯'}]},
+  {q:'連續值班第 30 小時，你在開醫囑時差點把「mg」看成「g」，還好最後一秒自己驚覺！',opts:[
+    {t:'嚇出一身冷汗，立刻去洗把臉並訂定雙重核對習慣',eff:{kno:5,ski:3,sta:-8},msg:'差點釀成大錯的警鐘，讓你從此對高警訊藥物無比謹慎。'},
+    {t:'請護理師幫忙再核對一次所有醫囑後去小睡 20 分鐘',eff:{com:5,sta:8},msg:'團隊合作再次救了病人也救了自己。'},
+    {t:'硬撐著繼續開完剩下的 20 床醫囑',eff:{sta:-15,kno:-2},msg:'精神極度渙散，效率反而掉到谷底。'}]},
+  {q:'一位曾經被你從鬼門關搶救回來的阿伯出院半年後，特地提著一籃自己種的橘子回門診找你。',opts:[
+    {t:'開心收下心意（只拿一顆象徵平安）並關心他的復原狀況',eff:{com:10,sta:12},flag:'warm_doc',msg:'阿伯的笑容瞬間治癒了這幾個月所有的疲憊與委屈。'},
+    {t:'請護理站大家一起分著吃這籃平安橘',eff:{com:8,sta:6},msg:'整間診間都充滿了柑橘香氣與正能量！'},
+    {t:'因為太忙只點頭說「放著就好」就繼續看下一位',eff:{kno:2,com:-2},msg:'雖然省了時間，但轉頭看著那籃橘子心裡有點遺憾。'}]},
+  {q:'專科醫學會即將舉辦住院醫師辯論賽，題目是醫療界最棘手的「急重症資源分配倫理」。',opts:[
+    {t:'代表醫院出戰，熬夜整理國內外倫理文獻（需 知識≥80）',req:{kno:80},eff:{kno:10,com:10,sta:-14},flag:'paper_hero',msg:'全場掌聲雷動！你的口條與深度讓評審印象深刻。'},
+    {t:'去現場當觀眾吸取前輩的思辨經驗',eff:{kno:5,com:3,sta:-4},msg:'收穫滿滿，對臨床倫理有了全新視野。'},
+    {t:'太累了完全沒興趣參加',eff:{sta:10},msg:'在宿舍補眠也是很重要的修行。'}]},
+  {q:'你負責照顧的 VIP 病患出院前塞了一個厚厚的紅包進你的白袍口袋。',opts:[
+    {t:'雙手婉拒並微笑表示「您的康復就是最好的禮物，請交給社工室愛心基金」',eff:{com:10,kno:2,sta:-4},flag:'warm_doc',msg:'家屬肅然起敬，並真的捐了一筆善款給醫院弱勢病患基金。'},
+    {t:'立刻通報政風室與護理長協助退還記錄',eff:{com:5,kno:3},msg:'程序滴水不漏，完美保護了自己的職業清白。'},
+    {t:'猶豫了一下還是先收起來',eff:{com:-15,kno:-5},flag:'complaint',msg:'事後被院內檢舉調查，差點丟掉住院醫師資格！'}]}
+];
+
+/* ---------- 4大日常情境插畫 SVG ---------- */
+const ROUTINE_ARTS = {
+  kno: `<svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="ak1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D2840"/><stop offset="1" stop-color="#1E4B6E"/></linearGradient>
+    <radialGradient id="ak2" cx=".28" cy=".32" r=".5"><stop offset="0" stop-color="#FFE99E" stop-opacity=".95"/><stop offset=".4" stop-color="#F6B851" stop-opacity=".35"/><stop offset="1" stop-color="#F6B851" stop-opacity="0"/></radialGradient></defs>
+    <rect width="240" height="120" fill="url(#ak1)"/>
+    <rect x="135" y="8" width="95" height="65" rx="4" fill="#0A1E30" stroke="#4D7FA3" stroke-width="1.5"/>
+    <g fill="#6AD1F7" opacity=".45"><rect x="150" y="20" width="4" height="6"/><rect x="162" y="25" width="4" height="5"/><rect x="180" y="18" width="4" height="8"/><rect x="200" y="28" width="5" height="6"/></g>
+    <rect width="240" height="120" fill="url(#ak2)"/>
+    <rect y="82" width="240" height="38" fill="#4E3929"/><rect y="82" width="240" height="3" fill="#7D5E47"/>
+    <path d="M40 85 L52 38 L78 30" stroke="#2D3B45" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="78" cy="30" rx="16" ry="7" transform="rotate(-18 78 30)" fill="#E3AA4D"/>
+    <polygon points="62,36 92,26 125,85 38,85" fill="rgba(255,232,165,.22)"/>
+    <g transform="translate(88,42)">
+      <rect x="0" y="34" width="60" height="10" rx="2" fill="#D4E4F0" stroke="#7A9BB5"/>
+      <rect x="4" y="24" width="56" height="10" rx="2" fill="#EBF4FA" stroke="#7A9BB5"/>
+      <rect x="2" y="14" width="58" height="10" rx="2" fill="#FFFFFF" stroke="#7A9BB5"/>
+      <rect x="12" y="-12" width="52" height="36" rx="2" transform="rotate(6 38 6)" fill="#FFFDF7" stroke="#A8C0D2"/>
+      <text x="20" y="6" font-size="8" font-weight="900" fill="#1D4B6D" transform="rotate(6 38 6)">MEDICAL</text>
+      <text x="23" y="16" font-size="8" font-weight="900" fill="#1D4B6D" transform="rotate(6 38 6)">PAPER</text>
+    </g>
+    <rect x="182" y="66" width="18" height="20" rx="3" fill="#FFF8EE"/><path d="M200 71 Q207 71 207 77 Q207 82 200 82" stroke="#FFF8EE" stroke-width="2.5" fill="none"/>
+  </svg>`,
+  ski: `<svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="as1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B45"/><stop offset="1" stop-color="#176168"/></linearGradient>
+    <radialGradient id="as2" cx=".52" cy=".15" r=".55"><stop offset="0" stop-color="#E6FFFF" stop-opacity=".8"/><stop offset="1" stop-color="#60E0EA" stop-opacity="0"/></radialGradient></defs>
+    <rect width="240" height="120" fill="url(#as1)"/>
+    <rect width="240" height="120" fill="url(#as2)"/>
+    <ellipse cx="122" cy="18" rx="46" ry="12" fill="#DDF9FC" stroke="#85D5DF" stroke-width="2"/>
+    <circle cx="105" cy="18" r="5" fill="#fff"/><circle cx="122" cy="18" r="5" fill="#fff"/><circle cx="139" cy="18" r="5" fill="#fff"/>
+    <rect x="168" y="34" width="60" height="44" rx="4" fill="#081C24" stroke="#53B8C4" stroke-width="1.8"/>
+    <polyline points="173,56 184,56 188,43 193,68 198,56 222,56" fill="none" stroke="#42F59B" stroke-width="2"/>
+    <text x="174" y="45" font-size="7" font-weight="700" fill="#42F59B">HR 78  SpO2 99%</text>
+    <path d="M40 120 C42 82 65 72 95 72 C125 72 146 84 150 120 Z" fill="#1F7A8C"/>
+    <circle cx="95" cy="48" r="18" fill="#F2C8A4"/>
+    <path d="M77 45 C78 28 112 28 113 45 Z" fill="#2A93A6"/>
+    <rect x="81" y="49" width="28" height="15" rx="5" fill="#DCF4F7"/>
+    <circle cx="88" cy="44" r="2" fill="#1B2A30"/><circle cx="102" cy="44" r="2" fill="#1B2A30"/>
+    <rect x="64" y="96" width="90" height="24" rx="4" fill="#9BDCE5" opacity=".4"/>
+  </svg>`,
+  com: `<svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="ac1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3327"/><stop offset="1" stop-color="#8C5F3C"/></linearGradient>
+    <radialGradient id="ac2" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#FFE0A3" stop-opacity=".5"/><stop offset="1" stop-color="#FFE0A3" stop-opacity="0"/></radialGradient></defs>
+    <rect width="240" height="120" fill="url(#ac1)"/><rect width="240" height="120" fill="url(#ac2)"/>
+    <g opacity=".45">
+      <circle cx="46" cy="42" r="11" fill="#F2C9A8"/><path d="M30 78 C30 56 62 56 62 78 Z" fill="#5D8BB0"/>
+      <circle cx="192" cy="40" r="11" fill="#E8B894"/><path d="M175 78 C175 55 208 55 208 78 Z" fill="#5D8BB0"/>
+    </g>
+    <rect y="76" width="240" height="44" fill="#D9A773"/><rect y="76" width="240" height="4" fill="#F2CB9F"/>
+    <g transform="translate(76,26)">
+      <polygon points="6,18 42,18 37,68 11,68" fill="#F5C67E" stroke="#fff" stroke-width="1.5"/>
+      <ellipse cx="24" cy="18" rx="18" ry="4" fill="#FFF7E8"/>
+      <rect x="26" y="0" width="4" height="58" rx="2" fill="#2A3A44" transform="rotate(8 28 20)"/>
+      <circle cx="18" cy="58" r="3" fill="#3B2318"/><circle cx="25" cy="61" r="3" fill="#3B2318"/><circle cx="31" cy="57" r="3" fill="#3B2318"/>
+    </g>
+    <g transform="translate(126,32)">
+      <polygon points="6,16 40,16 36,64 10,64" fill="#E6A962" stroke="#fff" stroke-width="1.5"/>
+      <ellipse cx="23" cy="16" rx="17" ry="4" fill="#FFF2D6"/>
+      <rect x="20" y="-2" width="4" height="55" rx="2" fill="#D4435B" transform="rotate(-6 22 20)"/>
+      <circle cx="17" cy="55" r="2.8" fill="#3B2318"/><circle cx="24" cy="57" r="2.8" fill="#3B2318"/><circle cx="29" cy="53" r="2.8" fill="#3B2318"/>
+    </g>
+    <rect x="92" y="84" width="58" height="22" rx="4" fill="#C49A6C" stroke="#8C6239"/>
+  </svg>`,
+  sta: `<svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="at1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1D38"/><stop offset="1" stop-color="#223E68"/></linearGradient>
+    <radialGradient id="at2" cx=".26" cy=".55" r=".42"><stop offset="0" stop-color="#FFD98E" stop-opacity=".85"/><stop offset="1" stop-color="#FFD98E" stop-opacity="0"/></radialGradient></defs>
+    <rect width="240" height="120" fill="url(#at1)"/>
+    <rect x="115" y="10" width="115" height="66" rx="3" fill="#0B162C" stroke="#4F6E9C" stroke-width="2"/>
+    <circle cx="198" cy="24" r="7" fill="#FFF3C4"/>
+    <g fill="#7EA6E0" opacity=".45"><rect x="128" y="38" width="14" height="36"/><rect x="148" y="28" width="18" height="46"/><rect x="172" y="42" width="15" height="32"/><rect x="194" y="33" width="22" height="41"/></g>
+    <rect width="240" height="120" fill="url(#at2)"/>
+    <rect x="14" y="68" width="42" height="44" rx="3" fill="#3A2D28"/>
+    <polygon points="24,52 46,52 50,64 20,64" fill="#FFE8A6"/><rect x="33" y="64" width="4" height="6" fill="#B59B82"/>
+    <rect x="64" y="76" width="166" height="44" rx="8" fill="#DCE6F5"/>
+    <rect x="64" y="64" width="44" height="16" rx="7" fill="#FFFFFF"/>
+    <path d="M98 76 Q165 66 230 78 L230 120 L98 120 Z" fill="#5D7CB8"/>
+  </svg>`
+};
+
+/* ---------- 商業化發行設定 ---------- */
+const COMMERCIAL_CONFIG = {
+  demoMode: false, // 設為 true 即啟用「內/外科免費試玩 + 序號解鎖完整版」商業模式
+  freeDepts: ['IM', 'SURG'],
+  validKeys: ['VSGAME-PRO-2026', 'DOCTOR-VIP']
+};
+
+/* ---------- 商店補給品 ---------- */
+const SHOP_ITEMS = [
+  {id:'coffee', i:'☕', n:'濃縮黑咖啡', d:'立刻恢復體力 +18，提神醒腦繼續值班', p:500},
+  {id:'notes',  i:'📑', n:'實證筆記',   d:'累積 1 次考場/事件排除錯誤選項次數', p:800},
+  {id:'tea',    i:'🧋', n:'護理站飲料', d:'溝通 +8，快速拉近團隊好感度', p:700},
+  {id:'vitamin',i:'💊', n:'高單位B群',  d:'體力 +35，直接擺脫過勞低效狀態', p:1200}
+];
+
+/* ---------- 開局特質 ---------- */
+const TRAITS = {
+  scholar: {i:'📚',n:'考古題大師', d:'初始知識+10；考場實證刪去次數+2'},
+  coffee:  {i:'☕',n:'咖啡因成癮', d:'低體力效率維持65%；補眠回血減為+24'},
+  sun:     {i:'📋',n:'護理站小太陽', d:'初始溝通+15；護理站應援門檻降為70'},
+  duty:    {i:'🌙',n:'天選值班王', d:'臨床事件答對獎勵+40%；日常技術+1'},
+  ebm:     {i:'🔬',n:'實證狂人',   d:'初始知識+8；臨床答對額外獲$500津貼', unlock:1},
+  sleeper: {i:'😴',n:'值班室睡神', d:'補眠回血+45；過勞能力倒扣減半', unlock:1}
+};
+
+/* ---------- 專科設定 ---------- */
+const DEPTS={
+  IM:   {n:'內科',t:36,e:'🫀',d:'學理地獄・3年',p:'看見疾病的全貌'},
+  SURG: {n:'外科',t:48,e:'🔪',d:'體力極限・4年',p:'用雙手改變預後'},
+  PED:  {n:'兒科',t:36,e:'👶',d:'精算劑量・3年',p:'守護最柔軟的生命'},
+  OBGYN:{n:'婦產科',t:48,e:'🤰',d:'半夜急診・4年',p:'迎接新生命的故事'},
+  EM:   {n:'急診醫學科',t:48,e:'🚑',d:'高壓戰場・4年',p:'在最關鍵的時刻，成為別人的希望'},
+  NEURO:{n:'神經外科',t:60,e:'🧠',d:'地獄終極・5年',p:'在毫米之間守護靈魂', unlock:3}
+};
+
+/* ---------- 結局稱號與專屬後日談 ---------- */
+const TITLES_INFO = [
+  {id:'學術巨塔・教授接班人', d:'考過專科，知識≥120 且曾扛下論文挑戰', ep:'你順利取得專科執照並獲聘為教學醫院主治醫師。清晨六點的期刊研讀室依然為你亮著燈，這一次，換你帶著學弟妹寫下改變臨床指引的論文。'},
+  {id:'神手 V.S.・醫院王牌', d:'考過專科，技術≥120 且臨床答對率高', ep:'刀房與急救室裡只要有你在，整個團隊的心就定了一半。曾經手抖的菜鳥，如今已成為醫院最可靠的王牌支柱。'},
+  {id:'醫界外交官・護理站團寵', d:'考過專科，溝通≥120 且無客訴紀錄', ep:'升上主治那天，整個護理站偷偷幫你辦了慶功派對。你用耐心與同理心證明：醫療最深的力量，永遠來自人與人之間的信任。'},
+  {id:'六邊形全能主治', d:'考過專科，知識/技術/溝通皆≥95', ep:'學理、技術與醫病溝通毫無死角！各大醫學中心紛紛遞出邀請函，你從容地選擇了最能實現初衷的舞台。'},
+  {id:'佛系養生主治醫師', d:'考過專科，全程未過勞送醫且結算體力≥65', ep:'你打破了「住院醫師一定會爆肝」的魔咒！準時下班、規律運動依然高分過關，成為學弟妹口中傳說級的養生典範。'},
+  {id:'燃燒生命的戰神', d:'經歷至少 2 次過勞送醫依然考過專科', ep:'點滴架曾是你的戰友，值班室沙發見證過你的眼淚。雖然傷痕累累，但你終究靠著不屈的意志穿上了屬於主治醫師的戰袍。'},
+  {id:'跨界斜槓・醫學新星', d:'考過專科，且曾參與跨界直播講座', ep:'你不僅在醫院救治病患，更透過自媒體與衛教講座讓成千上萬人看懂正確醫療知識，開啟了全新的醫界影響力。'},
+  {id:'溫暖仁醫・病人守護者', d:'考過專科，展現卓越醫病溫度與帶教擔當', ep:'多年後，你依然記得那個連假夜裡老伯的眼淚，也依然會停下來幫迷惘的實習醫學生加油。你成了自己當年最想成為的大人。'},
+  {id:'新晉主治醫師 (V.S.)', d:'順利通過專科醫師甄審', ep:'接過專科證書的那一刻，過去幾千個日夜的疲憊都化作了驕傲。這不是終點，而是你獨立承擔生命的起點。'},
+  {id:'飲恨遺珠・明年再戰', d:'大考 10～11 題差臨門一腳', ep:'距離及格線只差最後一步，雖然有些不甘心，但這幾年在臨床累積的實力不會背叛你。調整好作息，明年我們考場見！'},
+  {id:'萬年住院醫師 (R)', d:'未能通過專科甄審，繼續值班人生', ep:'專科考失利讓你決定再續約一年住院醫師。值班表的日子還在繼續，但你知道自己比昨天更接近成為一名真正的醫師。'}
+];
+
+/* ---------- 本機存檔圖鑑 & 音訊設定 ---------- */
+const SAVE_KEY = 'attending_doc_codex_v2';
+function loadCodex(){
+  try{
+    const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('attending_doc_codex_v1');
+    if(raw){
+      const d = JSON.parse(raw);
+      return {cleared:d.cleared||{}, titles:d.titles||[], runs:d.runs||0, eventsOk:d.eventsOk||0, eventsTotal:d.eventsTotal||0, burnouts:d.burnouts||0, cases:d.cases||{}, proUnlocked:!!d.proUnlocked, bgmVol:d.bgmVol??0.55, sfxVol:d.sfxVol??1};
+    }
+  }catch(e){}
+  return {cleared:{}, titles:[], runs:0, eventsOk:0, eventsTotal:0, burnouts:0, cases:{}, proUnlocked:false, bgmVol:0.55, sfxVol:1};
+}
+function saveCodex(cx){try{localStorage.setItem(SAVE_KEY, JSON.stringify(cx))}catch(e){}}
+
+const $=id=>document.getElementById(id);
+const CR_ID='@alexchiencsl',CR_URL='https://www.threads.net/@alexchiencsl',CR_TXT='© 2026 原創作者 Threads '+CR_ID;
+function guardCredit(){let c=$('credit');if(!c){c=document.createElement('div');c.id='credit';$('app').appendChild(c)}
+ const h=`⚕️ © 2026 原創作者｜Threads<a href="${CR_URL}" target="_blank" rel="noopener">${CR_ID}</a>`;if(c.innerHTML!==h)c.innerHTML=h}
+guardCredit();
+new MutationObserver(guardCredit).observe($('app'),{childList:true,subtree:true});
+const EXAMN=20,PASSN=12;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const mix=(q,n)=>{const o=shuf([...Array(n).keys()]);return [q[0],...o.map(i=>q[i+1]),o.indexOf(q[n+1]),q[n+2]]};
+
+/* ---------- 動態向量大頭照（含表情、疲勞、年資與專科配件） ---------- */
+function drawAv(cv,g,bg=true,opts={}){
+ const x=cv.getContext('2d'),f=g==='f',{tired=false,rank=1,dept='',mood='normal'}=opts;
+ x.clearRect(0,0,cv.width,cv.height);x.save();x.scale(cv.width/200,cv.height/200);
+ const lg=(y0,y1,a,b)=>{const q=x.createLinearGradient(0,y0,0,y1);q.addColorStop(0,a);q.addColorStop(1,b);return q};
+ const el=(cx,cy,rx,ry,fill)=>{x.fillStyle=fill;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill()};
+ const P=(d,fill,stroke,lw)=>{const p=new Path2D(d);if(fill){x.fillStyle=fill;x.fill(p)}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.lineCap='round';x.stroke(p)}};
+ if(bg){x.fillStyle=lg(0,200,tired?'#9AB2C2':'#CBEAFA',tired?'#4A6B82':'#67B7E2');x.fillRect(0,0,200,200);const r=x.createRadialGradient(100,82,8,100,82,120);r.addColorStop(0,'rgba(255,255,255,.65)');r.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=r;x.fillRect(0,0,200,200)}
+ const hair=f?'#593422':'#282024',hg=lg(26,115,f?'#7D4C35':'#433840',hair);
+ if(f)P('M46 92C42 36 158 36 154 92L160 156C150 168 138 156 140 140L60 140C62 156 50 168 40 156Z',hair);
+ P('M88 126H112V158H88Z','#E6B58B');
+ P('M6 200C6 164 46 150 100 150C154 150 194 164 194 200Z',lg(150,200,'#fff','#D5E3EA'),'#C3D4DC',1.5);
+ const tieCol=dept==='EM'?'#D4435B':dept==='PED'?'#E49B2F':dept==='OBGYN'?'#7C5CC4':'#13A3B5';
+ P('M76 150L100 186L124 150Z',tieCol);P('M62 153L86 150L100 192L66 200Z','#fff','#C3D4DC',1.5);P('M138 153L114 150L100 192L134 200Z','#fff','#C3D4DC',1.5);
+ if(dept==='EM'){P('M24 166L44 158L48 166L28 174Z','#FF8A3D');P('M176 166L156 158L152 166L172 174Z','#FF8A3D')}
+ const stethCol=dept==='OBGYN'?'#9F7EE0':'#6B7F89';
+ P('M72 150C64 176 76 192 94 189','',stethCol,3.5);P('M128 150C136 176 124 192 106 189','',stethCol,3.5);el(100,190,6,6,rank>=3?'#EBB548':'#9DB1BA');
+ x.fillStyle='#fff';x.strokeStyle='#C3D4DC';x.lineWidth=1;x.beginPath();x.roundRect(132,170,26,16,3);x.fill();x.stroke();x.fillStyle='#D4435B';x.fillRect(141,173,2,8);x.fillRect(138,176,8,2);x.fillStyle='#9DB1BA';x.fillRect(147,175,8,2);x.fillRect(147,179,6,2);
+ if(rank>=3){el(66,174,5,5,'#EBB548');el(66,174,2.5,2.5,'#FFF6D6')}
+ if(dept==='PED'){el(54,174,6,6,'#FFD54F');P('M51 175Q54 178 57 175','','#7A4E00',1.4)}
+ el(60,96,7,10,'#EDBF98');el(140,96,7,10,'#EDBF98');
+ el(100,90,40,47,lg(45,137,'#F9D9B8','#EDB98C'));
+ P(f?'M55 94C46 36 92 22 120 34C152 46 152 72 145 94C140 72 122 56 98 58C76 62 62 76 55 94Z':'M58 82C54 40 82 28 104 31C132 33 148 52 142 84C136 66 124 56 100 58C80 58 66 66 58 82Z',hg);
+ if(dept==='SURG'||dept==='NEURO'){P('M54 66C56 26 144 26 146 66Q100 56 54 66Z',dept==='NEURO'?'#2B6CB0':'#2A93A6','#185A66',1.5)}
+ [[84,0],[116,0]].forEach(([cx])=>{el(cx,93,8,5.5,'#fff');el(cx,93,4.2,4.2,'#3A2A20');el(cx,93,2,2,'#111');el(cx+1.6,91.5,1.3,1.3,'#fff')});
+ if(tired){P('M76 99Q84 103 92 99','','rgba(105,85,120,.55)',2.5);P('M108 99Q116 103 124 99','','rgba(105,85,120,.55)',2.5);el(132,68,3.2,5.5,'#6AD6F7')}
+ P(mood==='panic'?'M74 79Q84 72 94 78':'M74 81Q84 76 94 80','',hair,3);P(mood==='panic'?'M106 78Q116 72 126 79':'M106 80Q116 76 126 81','',hair,3);
+ if(f){P('M75 91L72 88','',hair,2);P('M125 91L128 88','',hair,2)}else{x.strokeStyle='#33424A';x.lineWidth=2.2;[84,116].forEach(cx=>{x.beginPath();x.arc(cx,93,12,0,7);x.stroke()});P('M96 92Q100 89 104 92','','#33424A',2.2)}
+ P('M98 104Q100 108 103 107','','#D49C74',2);
+ if(mood==='panic')el(100,119,6,5,'#8B3A42');
+ else if(mood==='happy')P('M88 115Q100 128 112 115','','#B8505A',3);
+ else if(tired)P('M91 120Q100 116 109 120','','#B8505A',2.5);
+ else P('M90 117Q100 125 110 117','','#B8505A',3);
+ el(76,108,8,5,'rgba(255,120,120,.22)');el(124,108,8,5,'rgba(255,120,120,.22)');
+ x.restore()}
+
+/* ---------- 音效 & BGM（含獨立音量控制、動態濾波器與 16 小節變奏） ---------- */
+let AC=null,muted=false;
+const _initCx=loadCodex();
+let bgmVol=_initCx.bgmVol??0.55, sfxVol=_initCx.sfxVol??1;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type='sine',v=.15,w=0,f2){const a=ac();if(!a||muted||sfxVol<=0)return;const t=a.currentTime+w,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v*sfxVol),t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}
+const SFX={
+ click:()=>tone(720,.06,'square',.06),
+ coin:()=>{tone(988,.08,'triangle',.16);tone(1319,.18,'triangle',.18,.07)},
+ page:()=>{tone(420,.05,'triangle',.06,0,640)},
+ stamp:()=>{tone(140,.18,'triangle',.25,0,55);tone(280,.08,'square',.08)},
+ good:()=>{tone(880,.14,'triangle',.2);tone(1175,.14,'triangle',.2,.1);tone(1568,.32,'triangle',.2,.2)},
+ crit:()=>{tone(784,.1,'triangle',.2);tone(1047,.12,'triangle',.22,.08);tone(1319,.24,'triangle',.24,.16)},
+ bad:()=>{tone(220,.22,'sawtooth',.16,0,150);tone(150,.4,'sawtooth',.16,.2,90)},
+ alert:()=>{tone(1000,.11,'sine',.14);tone(1000,.11,'sine',.14,.2);tone(1000,.11,'sine',.14,.4)},
+ life:()=>{tone(587,.12,'triangle',.16);tone(784,.18,'triangle',.16,.11)},
+ rest:()=>{tone(523,.2,'sine',.14);tone(659,.3,'sine',.14,.15)},
+ down:()=>{[440,370,311,247].forEach((f,i)=>tone(f,.3,'sawtooth',.12,i*.22))},
+ pass:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.2,i*.14));tone(1047,.7,'triangle',.2,.6);tone(784,.7,'triangle',.14,.6);tone(1319,.9,'triangle',.18,.9)},
+ fail:()=>{[392,370,349,294].forEach((f,i)=>tone(f,.4,'triangle',.18,i*.3));tone(147,.9,'sawtooth',.1,1.2)}
+};
+function setMute(){muted=!muted;$('b-mute').textContent=$('b-mute2').textContent=muted?'🔇':'🔊';if(!muted)SFX.click()}
+
+const BGM=(()=>{
+ const m2f=m=>440*Math.pow(2,(m-69)/12),C=(b,t)=>({b,t});
+ const SC={
+  calm:{bpm:84,wave:'triangle',v:{pad:.03,bass:.12,arp:.045,mel:.085},
+   bars:[C(48,[60,64,67,71]),C(45,[57,60,64,67]),C(50,[57,60,62,65]),C(43,[55,59,62,65]),C(41,[57,60,64,65]),C(40,[55,59,62,64]),C(50,[57,60,62,65]),C(43,[55,59,62,65])],
+   bassP:[[0,0,3],[6,0,2],[8,7,3],[14,12,2]],
+   arpP:[[0,0],[2,1],[4,2],[6,3],[8,2],[10,1],[12,2],[14,3]],
+   dr:{k:[0,10],s:[4,12],h:[2,6,10,14]},
+   mel:[[[0,76,3],[3,79,3],[6,81,2],[8,79,4]],[[0,76,3],[3,72,3],[6,76,2],[8,74,6]],[[0,77,3],[3,76,3],[6,74,2],[8,72,4]],[[0,74,4],[4,79,2],[8,77,3],[11,74,5]],
+        [[0,81,3],[3,79,3],[6,77,2],[8,76,4]],[[0,79,3],[3,76,3],[6,74,2],[8,76,6]],[[0,77,4],[4,74,2],[6,72,2],[8,74,2],[10,77,2],[12,76,4]],[[0,74,3],[3,71,3],[6,74,2],[8,79,6]]]},
+  alert:{bpm:132,wave:'triangle',v:{pad:.025,bass:.12,arp:.04,mel:.08},
+   bars:[C(45,[57,60,64,69]),C(41,[57,60,65,69]),C(50,[57,62,65,69]),C(40,[56,59,62,64])],
+   bassP:[0,2,4,6,8,10,12].map(p=>[p,0,1]).concat([[14,12,1]]),
+   arpP:[[0,0],[3,1],[6,2],[9,3],[12,2],[14,1]],
+   dr:{k:[0,4,8,12],s:[4,12],h:[2,6,10,14]},
+   mel:[[[0,76,2],[3,76,1],[4,79,3],[8,77,2],[10,76,2],[12,72,4]],[[0,77,2],[3,77,1],[4,81,3],[8,79,2],[10,77,2],[12,72,4]],[[0,74,2],[3,74,1],[4,77,3],[8,76,2],[10,74,2],[12,69,4]],[[0,76,2],[3,80,1],[4,83,3],[8,80,2],[10,76,2],[12,71,4]]]},
+  exam:{bpm:92,wave:'sine',v:{pad:.03,bass:.11,arp:.05,mel:.075},
+   bars:[C(50,[57,62,65,69]),C(46,[58,62,65,70]),C(41,[57,60,65,69]),C(48,[55,60,64,67]),C(50,[57,62,65,69]),C(46,[58,62,65,70]),C(43,[58,62,67,70]),C(45,[55,61,64,69])],
+   bassP:[[0,0,4],[8,7,4]],
+   arpP:[[0,0],[2,1],[4,2],[6,1],[8,3],[10,2],[12,1],[14,2]],
+   dr:{k:[0,8],h:[0,4,8,12]},
+   mel:[[[0,74,4],[4,77,4],[8,76,2],[10,74,2],[12,72,4]],[[0,74,4],[4,77,4],[8,79,4],[12,77,4]],[[0,77,4],[4,76,2],[6,77,2],[8,81,4],[12,79,4]],[[0,79,4],[4,76,4],[8,72,4],[12,76,4]],
+        [[0,77,4],[4,81,4],[8,79,2],[10,77,2],[12,74,4]],[[0,77,4],[4,74,4],[8,70,4],[12,74,4]],[[0,74,2],[2,77,2],[4,79,4],[8,77,2],[10,74,2],[12,70,4]],[[0,73,4],[4,76,4],[8,81,4],[12,76,2],[14,73,2]]]},
+  win:{bpm:124,wave:'triangle',v:{pad:.03,bass:.12,arp:.05,mel:.09},
+   bars:[C(48,[60,64,67,72]),C(43,[59,62,67,71]),C(45,[57,60,64,69]),C(41,[57,60,65,69]),C(48,[60,64,67,72]),C(43,[59,62,67,71]),C(41,[57,60,65,69]),C(43,[59,62,67,71])],
+   bassP:[[0,0,2],[4,0,2],[8,0,2],[12,7,2]],
+   arpP:[[0,0],[2,1],[4,2],[6,3],[8,0],[10,1],[12,2],[14,3]],
+   dr:{k:[0,8],s:[4,12],h:[2,6,10,14]},
+   mel:[[[0,76,2],[2,79,2],[4,84,4],[8,79,4],[12,76,4]],[[0,74,2],[2,79,2],[4,83,4],[8,79,4],[12,74,4]],[[0,76,2],[2,81,2],[4,84,4],[8,81,4],[12,76,4]],[[0,77,2],[2,81,2],[4,84,4],[8,81,4],[12,77,4]],
+        [[0,79,2],[2,84,2],[4,88,4],[8,84,4],[12,79,4]],[[0,79,2],[2,83,2],[4,86,4],[8,83,4],[12,79,4]],[[0,81,4],[4,84,4],[8,81,4],[12,77,4]],[[0,83,4],[4,79,2],[6,81,2],[8,83,4],[12,86,4]]]},
+  lose:{bpm:66,wave:'sine',v:{pad:.04,bass:.1,arp:.04,mel:.08},
+   bars:[C(45,[57,60,64,69]),C(50,[57,62,65,69]),C(41,[57,60,65,69]),C(40,[56,59,62,64])],
+   bassP:[[0,0,8]],arpP:[[0,0],[4,1],[8,2],[12,3]],dr:{},
+   mel:[[[0,76,6],[8,72,4],[12,74,4]],[[0,77,6],[8,74,4],[12,72,4]],[[0,72,6],[8,77,4],[12,76,4]],[[0,76,6],[8,80,4],[12,81,4]]]}
+ };
+ let out=null,bus=null,lpNode=null,nb=null,tm=null,cur=null,want='calm',on=true,step=0,nt=0,loopCycle=0;
+ function build(){const a=ac();if(!a||out)return;
+  lpNode=a.createBiquadFilter();lpNode.type='lowpass';lpNode.frequency.value=4800;out=a.createGain();out.gain.value=.0001;out.connect(lpNode);lpNode.connect(a.destination);
+  const dl=a.createDelay(1),fb=a.createGain(),wet=a.createGain();dl.delayTime.value=.3;fb.gain.value=.32;wet.gain.value=.28;lpNode.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(a.destination);
+  nb=a.createBuffer(1,a.sampleRate,a.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ const env=(g,t,v,d,at=.012)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+d)};
+ function pluck(n,t,d,v,w){const a=AC,o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),g2=a.createGain();o.type=w;o.frequency.value=m2f(n);o2.type='sine';o2.frequency.value=m2f(n)*2;g2.gain.value=.25;
+  env(g,t,v,d);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(bus);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
+ function bass(n,t,d,v){const a=AC,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=m2f(n);env(g,t,v,Math.max(d,.2),.02);o.connect(g);g.connect(bus);o.start(t);o.stop(t+Math.max(d,.2)+.05)}
+ function pad(ts,t,d,v){ts.forEach(n=>[-6,6].forEach(c=>{const a=AC,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=m2f(n);o.detune.value=c;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.5);g.gain.setValueAtTime(v,t+d-.2);g.gain.linearRampToValueAtTime(.0001,t+d+.5);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.6)}))}
+ function noise(t,d,type,f,v){const a=AC,s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=nb;fl.type=type;fl.frequency.value=f;env(g,t,v,d,.003);s.connect(fl);fl.connect(g);g.connect(bus);s.start(t);s.stop(t+d+.02)}
+ function kick(t){const a=AC,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);env(g,t,.2,.22,.004);o.connect(g);g.connect(bus);o.start(t);o.stop(t+.25)}
+ function play(sc,s16,t){const sd=60/sc.bpm/4,bar=(s16/16)|0,s=s16%16,c=sc.bars[bar],v=sc.v,isB=(loopCycle%2===1);
+  if(s===0)pad(c.t,t,sd*16,v.pad);
+  sc.bassP.forEach(([p,o,d])=>p===s&&bass(c.b+o,t,sd*d,v.bass));
+  sc.arpP.forEach(([p,i])=>p===s&&pluck(c.t[i%4]+(isB&&i===3?12:0),t,sd*3.2,v.arp,sc.wave));
+  (sc.mel[bar]||[]).forEach(([p,n,d])=>p===s&&pluck(n+(isB&&bar%2===1?12:0),t,sd*d*1.4,v.mel,'triangle'));
+  const d=sc.dr;if(d.k&&d.k.includes(s))kick(t);if(d.s&&(d.s.includes(s)||(isB&&bar===sc.bars.length-1&&s===14)))noise(t,.12,'bandpass',1800,.05);if(d.h&&d.h.includes(s))noise(t,.04,'highpass',7500,.03)}
+ function tick(){const a=AC,sc=SC[cur];if(!a||!sc)return;if(nt<a.currentTime-.2)nt=a.currentTime+.05;
+  while(nt<a.currentTime+.3){play(sc,step,nt);nt+=60/sc.bpm/4;if(step+1>=sc.bars.length*16)loopCycle++;step=(step+1)%(sc.bars.length*16)}}
+ function go(n){want=n;if(!on)return;const a=ac();if(!a)return;build();if(n===cur&&tm)return;
+  const t=a.currentTime;if(bus){const ob=bus;ob.gain.cancelScheduledValues(t);ob.gain.setTargetAtTime(0,t,.12);setTimeout(()=>{try{ob.disconnect()}catch(e){}},1500)}
+  bus=a.createGain();bus.gain.value=1;bus.connect(out);cur=n;step=0;loopCycle=0;nt=t+.08;
+  out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(bgmVol,t,.2);if(!tm)tm=setInterval(tick,90);tick()}
+ function stop(){clearInterval(tm);tm=null;cur=null;if(out&&AC)out.gain.setTargetAtTime(0,AC.currentTime,.1)}
+ function setVol(v){bgmVol=v;if(out&&AC&&on)out.gain.setTargetAtTime(bgmVol,AC.currentTime,.1)}
+ function setTired(tired){if(lpNode&&AC)lpNode.frequency.setTargetAtTime(tired?1350:4800,AC.currentTime,.35)}
+ document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){clearInterval(tm);tm=null;AC.suspend()}else if(on){AC.resume();if(cur&&!tm){tm=setInterval(tick,90);tick()}}});
+ return{go,setVol,setTired,toggle(){on=!on;on?go(want):stop();return on},get on(){return on}}
+})();
+function toggleMusic(){const o=BGM.toggle();$('b-music').classList.toggle('off',!o);$('b-music2').classList.toggle('off',!o);if(!muted)SFX.click()}
+
+/* ---------- 狀態 ---------- */
+let S={},gender='m',trait='scholar',dept='IM',busy=false,logs=[];
+function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id))}
+const lab=()=>`R${Math.ceil(Math.min(S.turn,S.max)/12)}-M${((Math.min(S.turn,S.max)-1)%12)+1}`;
+function say(msg,cls=''){const ic={g:'✅',r:'❌',a:'⚠️',p:'💬','':'🏥'}[cls];logs.unshift([lab(),msg,cls]);$('fb').className='fb px '+cls;$('fb').firstChild.textContent=ic;$('fb-t').textContent=msg}
+function renderLog(){
+ const frag=document.createDocumentFragment();
+ for(const [time,msg,cls] of logs){
+  const d=document.createElement('div');
+  if(cls)d.className=cls;
+  const sm=document.createElement('small');
+  sm.textContent=`[${time}]`;
+  d.append(sm,document.createTextNode(msg));
+  frag.appendChild(d);
+ }
+ $('lg').replaceChildren(frag);
+}
+
+/* ---------- 圖鑑、病例手冊與首頁刷新 ---------- */
+function isDeptLocked(k, d, cx){
+  if(COMMERCIAL_CONFIG.demoMode && !cx.proUnlocked && !COMMERCIAL_CONFIG.freeDepts.includes(k)) return 'pro';
+  const clearedCount = Object.keys(cx.cleared).length;
+  if(d.unlock && clearedCount < d.unlock) return 'unlock';
+  return false;
+}
+function renderTraits(){
+  const cx=loadCodex(), clearedCount=Object.keys(cx.cleared).length;
+  if(TRAITS[trait]?.unlock && clearedCount < TRAITS[trait].unlock) trait='scholar';
+  $('tlist').innerHTML=Object.entries(TRAITS).map(([k,t])=>{
+    const locked=t.unlock && clearedCount < t.unlock;
+    return `<button class="btn tb ${k===trait?'sel':''} ${locked?'locked-trait':''}" data-t="${k}">
+      <span class="tico">${locked?'🔒':t.i}</span>
+      <span class="tinf"><b>${t.n}</b><small>${locked?`通關 ${t.unlock} 科後解鎖`:t.d}</small></span>
+      <span class="chk">✓</span>
+    </button>`;
+  }).join('');
+}
+function renderDeptList(){
+  const cx=loadCodex();
+  $('dg').innerHTML=Object.entries(DEPTS).map(([k,d])=>{
+    const clr=cx.cleared[k], sel=k===dept, lock=isDeptLocked(k,d,cx);
+    const lockTxt = lock==='pro' ? '🔒 完整版解鎖' : lock==='unlock' ? `🔒 通關 ${d.unlock} 科解鎖` : '';
+    return `<button class="btn db ${k==='EM'&&!DEPTS.NEURO?'w':''} ${sel?'sel':''} ${lock?'locked-pro':''}" data-k="${k}">
+      <span class="e">${lock?'🔒':d.e}</span>
+      <span class="dinf"><b>${d.n}</b><small>${lockTxt||d.d}</small><span class="poetic hand">${d.p}</span></span>
+      ${clr?`<span class="clr">★ ${clr}/${EXAMN}</span>`:''}
+      <span class="radio">${sel?'✓':''}</span>
+    </button>`;
+  }).join('');
+}
+let codexTab='codex';
+function renderCodex(){
+  const cx=loadCodex();
+  $('tab-codex').classList.toggle('on',codexTab==='codex');
+  $('tab-cases').classList.toggle('on',codexTab==='cases');
+  if(codexTab==='cases'){
+    const entries=Object.entries(cx.cases||{});
+    if(!entries.length){
+      $('codex-body').innerHTML='<div class="c-item"><b>尚無臨床病例紀錄</b><span>進入值班並遭遇臨床突發事件後，系統將自動收錄詳解於此手冊中。</span></div>';
+      return;
+    }
+    $('codex-body').innerHTML=entries.map(([q,info])=>`<div class="${info.fail>info.ok?'r':'g'}"><small>[${info.dept||''}] 答對 ${info.ok} / 失誤 ${info.fail}</small><b>${q}</b><br><span style="color:var(--teal)">✅ 正解：${info.ans}</span><br><span style="color:var(--sub)">💡 解析：${info.exp}</span></div>`).join('');
+    return;
+  }
+  const sum=`<div class="c-item done" style="margin-bottom:8px"><b>📊 累計生涯數據</b><span>完賽次數：${cx.runs} 次　｜　臨床事件答對：${cx.eventsOk} / ${cx.eventsTotal}　｜　過勞送醫：${cx.burnouts} 次</span></div>`;
+  const depts=Object.entries(DEPTS).map(([k,d])=>{
+    const sc=cx.cleared[k];
+    return `<div class="c-item ${sc?'done':'lock'}"><b>${d.e} ${d.n}</b><span>${sc?`✅ 已制霸（最高 ${sc}/${EXAMN} 題）`:'🔒 尚未通過甄審'}</span></div>`;
+  }).join('');
+  const titles=TITLES_INFO.map(t=>{
+    const has=cx.titles.includes(t.id);
+    return `<div class="c-item ${has?'done':'lock'}"><b>${has?'🏅':'🔒'} ${t.id}</b><span>${t.d}</span></div>`;
+  }).join('');
+  $('codex-body').innerHTML=sum+`<div class="codex-sec"><h5>🏥 專科制霸徽章</h5><div class="codex-grid">${depts}</div></div><div class="codex-sec"><h5>🎖️ 職涯結局稱號牆（${cx.titles.length}/${TITLES_INFO.length}）</h5><div class="codex-grid">${titles}</div></div>`;
+}
+
+function renderClinicalVisual(txt, el){
+  if(/EKG|心電圖|ST|QT|VT|VF|PEA|Brugada|J wave|Sine wave|Peaked T/i.test(txt)){
+    el.style.display='flex';
+    el.innerHTML=`<svg viewBox="0 0 110 24" aria-hidden="true"><polyline points="0,14 20,14 25,14 29,3 34,22 39,14 55,14 60,14 64,5 69,21 74,14 110,14" fill="none" stroke="#42F59B" stroke-width="1.8"/></svg><span>心電圖監測波形提示・請結合臨床表現判讀</span>`;
+  }else if(/ABG|PaCO2|Na|血鉀|Bilirubin|ALT|血糖|INR|pH/i.test(txt)){
+    el.style.display='flex';
+    el.innerHTML=`<span style="color:#FFE8A6">🧪 急診檢驗危急值警示</span><span style="color:#C4EFF6">請優先評估生命徵象與立即處置</span>`;
+  }else{
+    el.style.display='none';
+  }
+}
+
+function renderShop(){
+  $('shop-bal').textContent=`可用值班津貼：$${S.money}`;
+  $('shop-grid').innerHTML=SHOP_ITEMS.map(it=>`<button class="btn shop-item" data-id="${it.id}" ${S.money<it.p?'disabled':''}>
+    <b>${it.i} ${it.n}</b><small>${it.d}</small><span class="price">💰 $${it.p}</span>
+  </button>`).join('');
+}
+
+/* ---------- 開始畫面 ---------- */
+(function init(){
+ ['kno','ski','com','sta'].forEach(k=>{const el=$('art-'+k);el.innerHTML=ROUTINE_ARTS[k];el.setAttribute('aria-hidden','true')});
+
+ $('gsel').innerHTML=['m','f'].map(g=>`<button class="btn gb ${g==='m'?'sel':''}" data-g="${g}"><canvas width="96" height="96" id="gc-${g}"></canvas><span class="chk">✓</span>${g==='m'?'男醫師':'女醫師'}</button>`).join('');
+ ['m','f'].forEach(g=>drawAv($('gc-'+g),g));
+ $('gsel').onclick=e=>{const b=e.target.closest('.gb');if(!b)return;gender=b.dataset.g;document.querySelectorAll('.gb').forEach(x=>x.classList.toggle('sel',x===b));SFX.click()};
+
+ renderTraits();
+ $('tlist').onclick=e=>{
+   const b=e.target.closest('.tb');if(!b)return;
+   const k=b.dataset.t, cx=loadCodex();
+   if(TRAITS[k].unlock && Object.keys(cx.cleared).length < TRAITS[k].unlock){SFX.bad();return}
+   trait=k;document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('sel',x===b));SFX.click();
+ };
+
+ renderDeptList();
+ $('dg').onclick=e=>{
+   const b=e.target.closest('.db');if(!b)return;
+   const k=b.dataset.k, cx=loadCodex(), lock=isDeptLocked(k,DEPTS[k],cx);
+   if(lock==='pro'){$('unlock-dialog').showModal();SFX.click();return}
+   if(lock==='unlock'){SFX.bad();return}
+   dept=k;renderDeptList();loadDeptData(dept).catch(()=>{});SFX.click();
+ };
+ $('b-start-go').onclick=()=>startGame(dept);
+
+ document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>doRoutine(b.dataset.a));
+ $('b-mute').onclick=$('b-mute2').onclick=setMute;
+ $('b-music').onclick=$('b-music2').onclick=toggleMusic;
+ $('b-audio').onclick=()=>{$('vol-bgm').value=Math.round(bgmVol*100);$('vol-bgm-t').textContent=$('vol-bgm').value+'%';$('vol-sfx').value=Math.round(sfxVol*100);$('vol-sfx-t').textContent=$('vol-sfx').value+'%';$('audio-dialog').showModal();SFX.click()};
+ $('b-audio-close').onclick=()=>$('audio-dialog').close();
+ $('vol-bgm').oninput=e=>{const v=+e.target.value/100;$('vol-bgm-t').textContent=e.target.value+'%';BGM.setVol(v);const cx=loadCodex();cx.bgmVol=v;saveCodex(cx)};
+ $('vol-sfx').oninput=e=>{sfxVol=+e.target.value/100;$('vol-sfx-t').textContent=e.target.value+'%';const cx=loadCodex();cx.sfxVol=sfxVol;saveCodex(cx)};
+
+ $('b-shop').onclick=()=>{renderShop();$('shop-dialog').showModal();SFX.click()};
+ $('b-shop-close').onclick=()=>$('shop-dialog').close();
+ $('shop-grid').onclick=e=>{
+   const b=e.target.closest('.shop-item');if(!b||b.disabled)return;
+   const it=SHOP_ITEMS.find(x=>x.id===b.dataset.id);if(!it||S.money<it.p)return;
+   S.money-=it.p;SFX.coin();
+   if(it.id==='coffee'){stats(0,0,0,18);say('喝了濃縮黑咖啡，體力恢復 +18！','g')}
+   if(it.id==='notes'){S.notes=(S.notes||0)+1;say('購入實證醫學筆記！大考可多一次排除錯誤選項。','p')}
+   if(it.id==='tea'){stats(0,0,8,0);say('請護理站喝飲料，溝通 +8！','g')}
+   if(it.id==='vitamin'){stats(0,0,0,35);say('補充高單位 B 群，體力大幅恢復 +35！','g')}
+   bars();renderShop();
+ };
+
+ $('b-unlock-cancel').onclick=()=>$('unlock-dialog').close();
+ $('b-unlock-ok').onclick=()=>{
+   const code=$('inp-license').value.trim().toUpperCase();
+   if(COMMERCIAL_CONFIG.validKeys.includes(code)){
+     const cx=loadCodex();cx.proUnlocked=true;saveCodex(cx);
+     $('unlock-dialog').close();renderDeptList();SFX.pass();
+     alert('🎉 完整版已啟用！所有專科與隱藏內容皆已解鎖。');
+   }else{
+     SFX.bad();alert('序號無效，請確認後再試（測試序號：VSGAME-PRO-2026）。');
+   }
+ };
+
+ document.addEventListener('pointerdown',()=>BGM.go('calm'),{once:true});
+ $('b-log').onclick=$('fb').onclick=()=>{renderLog();$('sheet').showModal();SFX.click()};
+ $('b-close').onclick=()=>$('sheet').close();
+ $('b-codex').onclick=()=>{codexTab='codex';renderCodex();$('codex-sheet').showModal();SFX.click()};
+ $('b-codex-close').onclick=()=>$('codex-sheet').close();
+ $('tab-codex').onclick=()=>{codexTab='codex';renderCodex();SFX.click()};
+ $('tab-cases').onclick=()=>{codexTab='cases';renderCodex();SFX.click()};
+ [$('sheet'),$('codex-sheet'),$('shop-dialog'),$('audio-dialog'),$('unlock-dialog')].forEach(dlg=>dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()}));
+ let rt=0;$('b-reset').onclick=e=>{const b=e.currentTarget;if(rt){clearTimeout(rt);rt=0;b.textContent='↻';resetGame()}else{b.textContent='？';say('再按一次 ？ 即放棄目前進度並重新報到。','a');rt=setTimeout(()=>{rt=0;b.textContent='↻'},2500)}};
+ $('ex-go').onclick=()=>{SFX.click();startExamQs()};
+ $('r-again').onclick=resetGame;$('r-save').onclick=saveImg;$('r-copy').onclick=copyText;
+ $('p-ok').onclick=()=>{$('promo').close();SFX.click();busy=false;renderTurn(true)};
+})();
+
+async function startGame(k){
+ const btn=$('b-start-go');
+ if(btn.disabled)return;
+ btn.disabled=true;
+ ac();SFX.click();BGM.go('calm');
+ try{
+  const deptData=await loadDeptData(k);
+  const name=($('inp-name').value.trim()||'菜鳥').slice(0,8);
+  const initKno = 50 + (trait==='scholar'?10:0) + (trait==='ebm'?8:0);
+  const initCom = 50 + (trait==='sun'?15:0);
+  S={
+    name,g:gender,dept:k,trait,turn:1,max:DEPTS[k].t,
+    kno:initKno,ski:50,com:initCom,sta:100,money:600,notes:0,
+    pool:shuf(deptData.events),lifePool:shuf(LIFE_EVENTS),qs:shuf(deptData.exams),
+    cq:0,score:0,res:[],elim:0,clue:0,timeSkill:0,
+    lastAct:null,combo:0,env:null,
+    flags:{},evOk:0,evTot:0,burnouts:0,lastPromoYear:1
+  };
+  logs=[];busy=false;drawAv($('hud-av'),S.g,true,{rank:1,dept:S.dept});
+  $('hud-name').textContent=name+' 醫師';
+  show('s-game');say(`${name} 醫師，帶著「${TRAITS[trait].n}」特質加入${DEPTS[k].n}！`);renderTurn();
+ }catch(err){
+  alert('題庫載入失敗，請確認網路連線或重新整理後再試。');
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+function resetGame(){clearExamTimer();stopConfetti();$('app').classList.remove('tired');BGM.setTired(false);BGM.go('calm');busy=false;['sheet','promo','shop-dialog','audio-dialog'].forEach(id=>{if($(id).open)$(id).close()});renderTraits();renderDeptList();show('s-start');SFX.click()}
+
+function getRankInfo(yr, maxYr){
+  if(yr===1) return {tag:'R1 菜鳥期', desc:'學長姐罩你：事件失誤懲罰減輕'};
+  if(yr===2) return {tag:'R2 中堅期', desc:'開始獨立扛值班，操作更順手'};
+  if(yr===3 && maxYr===3) return {tag:'R3 總醫師', desc:'準主治資歷，全力衝刺專科考'};
+  if(yr===3) return {tag:'R3 資深期', desc:'開始指導學弟妹，臨床節奏緊湊'};
+  return {tag:'R4 總醫師 (CR)', desc:'全科排班總管，距離主治僅一步之遙'};
+}
+
+function rollMonthEnv(){
+  S.env = null;
+  if(S.turn <= 2 || S.turn % 3 === 0 || S.turn % 4 === 2) return;
+  const r = Math.random();
+  if(r < 0.16) S.env = {id:'heavy', txt:'🔥 大值班月：體力多耗 4', bad:true};
+  else if(r < 0.30) S.env = {id:'study', txt:'📖 晨會學術月：知識 +3', bad:false};
+  else if(r < 0.42) S.env = {id:'peace', txt:'🍃 平靜病房月：飲料省力', bad:false};
+}
+
+function updateBadges(){
+  const nurseOn = S.com >= (S.trait==='sun'?70:80);
+  const yr = Math.ceil(S.turn/12);
+  const rInfo = getRankInfo(yr, S.max/12);
+  $('hud-dept').textContent = `${DEPTS[S.dept].n}・${rInfo.tag}`;
+  const tObj = TRAITS[S.trait];
+  const arr = [`<span class="bdg">${tObj.i} ${tObj.n}</span>`];
+  if(nurseOn) arr.push(`<span class="bdg nurse">💖 護理站應援</span>`);
+  if(S.combo > 0) arr.push(`<span class="bdg combo">🔥 連擊 x${S.combo}</span>`);
+  if(S.env) arr.push(`<span class="bdg env ${S.env.bad?'bad':''}">${S.env.txt}</span>`);
+  $('badges').innerHTML = arr.join('');
+}
+
+function updateRoutineButtons(){
+  const yr = Math.ceil(S.turn/12);
+  const cBonus = S.combo > 0 ? 2 : 0;
+  const envSta = S.env?.id==='heavy' ? 4 : 0;
+  const knoAdd = 5 + (S.env?.id==='study'?3:0) + (S.lastAct==='kno'?cBonus:0);
+  const skiAdd = 5 + (S.trait==='duty'?1:0) + (S.lastAct==='ski'?cBonus:0);
+  const comAdd = 5 + (S.lastAct==='com'?cBonus:0);
+  const staHeal = S.trait==='coffee' ? 24 : S.trait==='sleeper' ? 45 : 35;
+
+  const titles = yr===1
+    ? ['狂讀 Paper','留守練技術','請護理站喝飲料','回宿舍補眠']
+    : yr===2
+      ? ['精讀醫學期刊','值班室搶救實戰','帶領護理溝通','深層睡眠恢復']
+      : ['主攻專科指引','主刀/高階處置','跨團隊協調','徹底放空回血'];
+
+  ['kno','ski','com','sta'].forEach((k,idx)=>{
+    $('rb-t-'+k).textContent = titles[idx];
+    const btn = document.querySelector(`.rb[data-a="${k}"]`);
+    const oldB = btn.querySelector('.cbadge'); if(oldB) oldB.remove();
+    if(S.lastAct === k && k !== 'sta'){
+      const sp = document.createElement('span'); sp.className='cbadge'; sp.textContent='連擊 +2'; btn.appendChild(sp);
+    }
+  });
+  $('rb-e-kno').innerHTML = `知識<u>+${knoAdd}</u>　體力<s>-${15+envSta}</s>`;
+  $('rb-e-ski').innerHTML = `技術<u>+${skiAdd}</u>　體力<s>-${20+envSta}</s>`;
+  $('rb-e-com').innerHTML = `溝通<u>+${comAdd}</u>　體力<s>-${Math.max(1,5+envSta-(S.env?.id==='peace'?2:0))}</s>`;
+  $('rb-e-sta').innerHTML = `體力<u>+${staHeal}</u>　知識<s>-2</s>`;
+}
+
+function renderTurn(skipPromo=false){
+ $('hud-r').textContent='R'+Math.ceil(Math.min(S.turn,S.max)/12);
+ $('hud-m').textContent=((Math.min(S.turn,S.max)-1)%12)+1;
+ $('prog').style.width=Math.min(100,(S.turn-1)/S.max*100)+'%';bars();
+ if(S.turn>S.max){enterExam();return}
+
+ if(S.sta<=0){
+   if(S.com >= (S.trait==='sun'?70:80) && !S.flags.nurseSaved){
+     S.flags.nurseSaved = true;
+     stats(0,0,-5,30);
+     say('差點在值班室昏倒！還好護理站學姐及時塞給你點滴與能量飲拉你一把（體力+30）。','p');
+     SFX.rest();
+   }else{
+     busy=true;S.burnouts++;S.combo=0;S.lastAct=null;
+     const pen = S.trait==='sleeper' ? -5 : -10;
+     say('過勞送醫！你在值班室暈倒，被強制休假一個月，能力倒扣。','r');SFX.down();
+     stats(pen,pen,pen,50);S.turn++;
+     setTimeout(()=>{busy=false;renderTurn()},1800);
+     return;
+   }
+ }
+
+ const curYr = Math.ceil(S.turn/12);
+ if(!skipPromo && curYr > S.lastPromoYear){
+   S.lastPromoYear = curYr;
+   busy = true;
+   const rInfo = getRankInfo(curYr, S.max/12);
+   $('p-ico').textContent = curYr>=4?'👑':'🎖️';
+   $('p-title').textContent = `晉升 ${rInfo.tag}！`;
+   $('p-desc').textContent = `恭喜熬過第 ${curYr-1} 年住院醫師訓練！${rInfo.desc}。`;
+   $('p-rew').textContent = '年度考評獎勵：知識 +4、技術 +4、溝通 +4、體力 +20';
+   stats(4,4,4,20);
+   SFX.crit();
+   $('promo').showModal();
+   return;
+ }
+
+ rollMonthEnv();
+ updateBadges();
+
+ if(S.turn%3===0 && S.pool.length){
+   showEvent();
+ }else if(S.turn%4===2 && S.lifePool.length){
+   showLifeEvent();
+ }else{
+   BGM.go('calm');
+   $('p-event').style.display='none';
+   $('p-routine').style.display='flex';
+   updateRoutineButtons();
+   if(S.sta<30)say('體力嚴重透支，學習效率將大幅下降！','a');
+ }
+}
+
+function doRoutine(a){
+ if(busy)return;
+ const lowP = S.trait==='coffee' ? 0.65 : 0.3;
+ const ex=S.sta<30, p=ex?lowP:1;
+ const isCombo = (a!=='sta' && S.lastAct===a);
+ S.combo = isCombo ? S.combo+1 : 0;
+ S.lastAct = a==='sta' ? null : a;
+
+ const envSta = S.env?.id==='heavy' ? 4 : 0;
+ const crit = !ex && a!=='sta' && Math.random()<0.18;
+ let k=0,s=0,c=0,t=0,m='';
+
+ if(a==='kno'){
+   let base = 5 + (S.env?.id==='study'?3:0) + (isCombo?2:0) + (crit?5:0);
+   k=Math.round(base*p); t=-(15+envSta+(isCombo?2:0));
+   m = crit ? `💡 大成功！讀 Paper 剛好命中明天晨會考題（知識+${k}）。` : `熬夜讀 Paper，${ex?'效率大打折扣':'知識穩定增加'}。`;
+ }
+ if(a==='ski'){
+   let base = 5 + (S.trait==='duty'?1:0) + (isCombo?2:0) + (crit?5:0);
+   s=Math.round(base*p); t=-(20+envSta+(isCombo?2:0));
+   m = crit ? `🔥 大成功！主治醫師稱讚你這台處置超漂亮（技術+${s}）。` : `留守練技術，${ex?'手抖被電':'實作熟練度提升'}。`;
+ }
+ if(a==='com'){
+   let base = 5 + (isCombo?2:0) + (crit?4:0);
+   c=Math.round(base*p); t=-Math.max(1, 5+envSta-(S.env?.id==='peace'?2:0));
+   m = crit ? `🧋 大成功！護理站跟你聊開了，直接把你當自己人（溝通+${c}）。` : `請護理站喝手搖飲，${ex?'累到笑不出來':'團隊默契提升'}。`;
+ }
+ if(a==='sta'){
+   k=-2; t=(S.trait==='coffee'?24:S.trait==='sleeper'?45:35);
+   if(!ex && Math.random()<0.15){k=1; m='回宿舍補眠，還夢到急救流程順便複習了一波！'}
+   else m='回宿舍瘋狂補眠，體力大幅恢復。';
+ }
+
+ if(a==='sta') SFX.rest(); else if(crit) SFX.crit(); else if(a==='kno') SFX.page(); else SFX.click();
+ S.money += crit ? 400 : 200;
+ stats(k,s,c,t);
+ say(m, crit?'g':'');
+ S.turn++;renderTurn()}
+
+let cur=null;
+function showEvent(){
+ BGM.go('alert');cur=mix(S.pool.pop(),3);
+ $('stage').classList.add('alert-glow');
+ $('p-routine').style.display='none';$('p-event').style.display='flex';SFX.alert();
+ $('ev-tag').className='tag r';
+ $('ev-tag').innerHTML='⚠️ 臨床突發事件';
+ renderClinicalVisual(cur[0], $('ev-vis'));
+ $('ev-q').textContent=cur[0];
+ drawAv($('hud-av'),S.g,true,{tired:S.sta<30,rank:Math.ceil(S.turn/12),dept:S.dept,mood:'panic'});
+
+ const nurseOn = S.com >= (S.trait==='sun'?70:80);
+ let excludeIdx = -1;
+ if(nurseOn){
+   const wrongIdxs = [0,1,2].filter(idx=>idx!==cur[4]);
+   excludeIdx = wrongIdxs[Math.random()*wrongIdxs.length|0];
+   $('ev-hint').style.display='block';
+   $('ev-hint').textContent=`💖 護理師悄悄話：「學長/姐，我覺得「${'ABC'[excludeIdx]}」應該不是優先選項喔！」`;
+ }else{
+   $('ev-hint').style.display='none';
+ }
+
+ $('ev-ch').innerHTML=[1,2,3].map(i=>{
+   const idx=i-1, off=idx===excludeIdx;
+   return `<button class="btn ch ${off?'off':''}" data-i="${idx}" ${off?'disabled':''}><span class="k">${'ABC'[idx]}</span><span>${cur[i]}</span></button>`;
+ }).join('');
+ $('ev-ch').onclick=e=>{const b=e.target.closest('.ch');if(b&&!b.disabled)pick(+b.dataset.i)}}
+
+function pick(i){
+ if(busy)return;busy=true;const ok=i===cur[4],bs=$('ev-ch').children;
+ S.evTot++;
+ bs[cur[4]].classList.add('ok');
+ const cx=loadCodex();
+ const prev=cx.cases[cur[0]]||{dept:DEPTS[S.dept].n,ans:cur[cur[4]+1],exp:cur[5],ok:0,fail:0};
+ if(ok){prev.ok++}else{prev.fail++}
+ cx.cases[cur[0]]=prev;saveCodex(cx);
+ if(ok){
+   S.evOk++;
+   SFX.good();
+   const mult = S.trait==='duty' ? 1.4 : 1;
+   const dk=Math.round(8*mult), ds=Math.round(5*mult), dc=Math.round(2*mult);
+   const pay = S.trait==='ebm' ? 1300 : 800;
+   S.money += pay;
+   drawAv($('hud-av'),S.g,true,{tired:S.sta<30,rank:Math.ceil(S.turn/12),dept:S.dept,mood:'happy'});
+   stats(dk,ds,dc,-5);
+   say(`處置正確：${cur[5]}　🧠+${dk} 🖐️+${ds} 💬+${dc} 💰+$${pay}`,'g');
+ }else{
+   bs[i].classList.add('no');SFX.bad();try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+   const r1Shield = Math.ceil(S.turn/12)===1 && S.turn<=6;
+   const dk=r1Shield?-5:-10, dc=r1Shield?-2:-5, dt=r1Shield?-8:-15;
+   stats(dk,0,dc,dt);
+   say(`處置錯誤：${cur[5]}${r1Shield?'（學長姐罩你懲罰減半）':''}　🧠${dk} 💬${dc} 💪${dt}`,'r');
+   $('stage').classList.add('shake');
+ }
+ setTimeout(()=>{$('stage').classList.remove('shake','alert-glow');busy=false;S.turn++;renderTurn()},2100)}
+
+let curLife=null;
+function showLifeEvent(){
+ BGM.go('calm');curLife=S.lifePool.pop();
+ $('stage').classList.remove('alert-glow');
+ $('ev-vis').style.display='none';
+ $('p-routine').style.display='none';$('p-event').style.display='flex';SFX.life();
+ $('ev-tag').className='tag p';
+ $('ev-tag').innerHTML='💬 醫院人生抉擇';
+ $('ev-hint').style.display='none';
+ $('ev-q').textContent=curLife.q;
+
+ $('ev-ch').innerHTML=curLife.opts.map((o,idx)=>{
+   let locked=false, reqTxt='';
+   if(o.req){
+     const [rk,rv]=Object.entries(o.req)[0];
+     const nm={kno:'知識',ski:'技術',com:'溝通'}[rk];
+     if(S[rk]<rv) locked=true;
+     reqTxt=`<span class="req">${nm}≥${rv}</span>`;
+   }
+   return `<button class="btn ch ${locked?'off':''}" data-i="${idx}" ${locked?'disabled':''}><span class="k">${'ABC'[idx]}</span><span>${reqTxt}${o.t}</span></button>`;
+ }).join('');
+ $('ev-ch').onclick=e=>{const b=e.target.closest('.ch');if(b&&!b.disabled)pickLife(+b.dataset.i)}}
+
+function pickLife(idx){
+ if(busy)return;busy=true;
+ const opt=curLife.opts[idx];
+ const bs=$('ev-ch').children;bs[idx].classList.add('ok');
+ if(opt.flag) S.flags[opt.flag]=true;
+ const e=opt.eff||{};
+ stats(e.kno||0, e.ski||0, e.com||0, e.sta||0);
+ SFX.crit();
+ say(opt.msg,'p');
+ setTimeout(()=>{busy=false;S.turn++;renderTurn()},1700)}
+
+function stats(k,s,c,t){S.kno=clamp(S.kno+k,0,150);S.ski=clamp(S.ski+s,0,150);S.com=clamp(S.com+c,0,150);S.sta=clamp(S.sta+t,0,100);bars();
+ [['kno',k],['ski',s],['com',c],['sta',t]].forEach(([n,v])=>{if(!v)return;const e=$('v-'+n).parentElement;
+  if(e.animate)e.animate([{transform:'scale(1)'},{transform:'scale(1.1)',offset:.5},{transform:'scale(1)'}],{duration:400,easing:'ease-out'});
+  const d=document.createElement('div');d.className='fl';d.style.color=v>0?'#1E8C5A':'#D4435B';d.textContent=(v>0?'+':'')+v;e.appendChild(d);setTimeout(()=>d.remove(),1000)})}
+document.addEventListener('click',e=>{const t=$('tools');if(!t)return;if(e.target.closest('#b-menu'))t.classList.toggle('on');else if(!e.target.closest('#tools'))t.classList.remove('on')});
+function bars(){
+ ['kno','ski','com'].forEach(k=>{$('v-'+k).textContent=S[k];$('t-'+k).style.width=Math.min(100,S[k]/120*100)+'%'});
+ $('v-sta').textContent=S.sta;$('t-sta').style.width=S.sta+'%';$('st-sta').classList.toggle('low',S.sta<30);
+ if($('hud-money'))$('hud-money').textContent=`💰 $${S.money||0}`;
+ const tired=S.sta<30;
+ $('app').classList.toggle('tired',tired);
+ BGM.setTired(tired);
+ if($('hud-av')&&S.g)drawAv($('hud-av'),S.g,true,{tired,rank:Math.ceil((S.turn||1)/12),dept:S.dept});
+}
+
+/* ---------- 大考（含 25s 倒數計時與策略主動技能） ---------- */
+let exTimerId=0, exSec=25;
+function clearExamTimer(){if(exTimerId){clearInterval(exTimerId);exTimerId=0}}
+function enterExam(){
+ clearExamTimer();$('app').classList.remove('tired');BGM.setTired(false);
+ BGM.go('exam');show('s-exam');$('ex-intro').style.display='flex';$('ex-qa').style.display='none';SFX.pass&&tone(660,.2,'triangle',.12);
+ $('ex-sub').textContent=DEPTS[S.dept].n+`・${EXAMN} 題・${PASSN} 題及格`;
+ $('ex-p').innerHTML=`恭喜撐過住院醫師地獄！<br>系統為你抽出 ${EXAMN} 題${DEPTS[S.dept].n}專屬考題（每題限時 25 秒），答對 <b>${PASSN} 題</b>才能過關。`;
+ S.elim = (S.kno>=90?3:S.kno>=70?1:0) + (S.trait==='scholar'?2:0) + (S.notes||0);
+ S.clue = S.ski>=90 ? 2 : S.ski>=70 ? 1 : 0;
+ S.timeSkill = S.com>=90 ? 2 : S.com>=70 ? 1 : 0;
+ $('ex-buff').innerHTML=`<b style="color:#0A5F6C">你的考場戰術技能結算</b><br>
+ 📖 實證刪去（知識+筆記）：<b>${S.elim} 次</b>（排除 1 個錯誤選項）<br>
+ 🩺 臨床直覺（技術）：<b>${S.clue} 次</b>（提示關鍵病理線索）<br>
+ 💬 學長姐秘笈（溝通）：<b>${S.timeSkill} 次</b>（延長作答 +15 秒並排除 1 項）`}
+
+function startExamQs(){$('ex-intro').style.display='none';$('ex-qa').style.display='flex';S.cq=0;S.score=0;S.res=[];renderQ()}
+let Q=null;
+function renderExamSkills(){
+ $('ex-skills').innerHTML=`
+  <button class="sk-btn" id="sk-elim" ${S.elim<=0?'disabled':''}>📖 刪去 (${S.elim})</button>
+  <button class="sk-btn" id="sk-clue" ${S.clue<=0?'disabled':''}>🩺 直覺 (${S.clue})</button>
+  <button class="sk-btn" id="sk-time" ${S.timeSkill<=0?'disabled':''}>💬 加時 (${S.timeSkill})</button>`;
+ $('sk-elim').onclick=()=>{
+  if(busy||S.elim<=0)return;
+  const opts=[...$('q-o').children].filter(b=>!b.disabled && +b.dataset.i!==Q[5]);
+  if(!opts.length)return;
+  S.elim--;SFX.page();
+  const pickB=opts[Math.random()*opts.length|0];pickB.classList.add('off');pickB.disabled=true;
+  renderExamSkills();
+ };
+ $('sk-clue').onclick=()=>{
+  if(busy||S.clue<=0)return;
+  S.clue--;SFX.crit();
+  const bf=$('q-buff');bf.style.display='block';bf.className='buff';
+  bf.textContent=`🩺 臨床直覺提示：本題關鍵線索指向「${Q[Q[5]+1].slice(0,8)}⋯」相關機轉！`;
+  renderExamSkills();
+ };
+ $('sk-time').onclick=()=>{
+  if(busy||S.timeSkill<=0)return;
+  S.timeSkill--;exSec+=15;SFX.coin();
+  const opts=[...$('q-o').children].filter(b=>!b.disabled && +b.dataset.i!==Q[5]);
+  if(opts.length){const pickB=opts[Math.random()*opts.length|0];pickB.classList.add('off');pickB.disabled=true}
+  $('q-time').textContent=`⏱️ ${exSec}s`;
+  renderExamSkills();
+ };
+}
+function renderQ(){
+ clearExamTimer();
+ if(S.cq>=EXAMN){finishExam();return}
+ Q=mix(S.qs[S.cq],4);busy=false;
+ $('segs').innerHTML=Array.from({length:EXAMN},(_,i)=>`<i class="${S.res[i]===1?'c':S.res[i]===0?'w':i===S.cq?'n':''}"></i>`).join('');
+ $('q-n').textContent=S.cq+1;$('q-s').textContent=S.score;$('q-t').textContent=Q[0];
+ renderClinicalVisual(Q[0], $('q-vis'));
+ const bf=$('q-buff');
+ if(S.sta<30){bf.style.display='block';bf.className='buff warn';bf.textContent='⚠️ 過勞視線模糊，題目一直在晃⋯'}
+ else{bf.style.display='none'}
+ $('q-t').classList.toggle('shake',S.sta<30);
+ $('q-o').innerHTML=[1,2,3,4].map((v,i)=>`<button class="btn ch" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${Q[v]}</span></button>`).join('');
+ $('q-o').onclick=e=>{const b=e.target.closest('.ch');if(b&&!b.disabled)answer(+b.dataset.i)};
+ renderExamSkills();
+ exSec=25;
+ $('q-time').textContent=`⏱️ ${exSec}s`;
+ $('ex-tbar').style.width='100%';
+ $('ex-tbox').classList.remove('urg');
+ exTimerId=setInterval(()=>{
+  if(busy)return;
+  exSec--;
+  $('q-time').textContent=`⏱️ ${Math.max(0,exSec)}s`;
+  $('ex-tbar').style.width=Math.min(100,Math.max(0,exSec/25*100))+'%';
+  $('ex-tbox').classList.toggle('urg',exSec<=7);
+  if(exSec<=0){clearExamTimer();answer(-1)}
+ },1000);
+}
+function answer(i){
+ if(busy)return;busy=true;clearExamTimer();
+ const ok=i===Q[5],bs=$('q-o').children;
+ bs[Q[5]].classList.add('ok');
+ if(ok){S.score++;S.res[S.cq]=1;SFX.good()}else{if(i>=0&&bs[i])bs[i].classList.add('no');S.res[S.cq]=0;SFX.bad();try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+ $('q-s').textContent=S.score;
+ setTimeout(()=>{S.cq++;renderQ()},1200)}
+
+function decideTitle(pass){
+  if(!pass) return S.score >= 10 ? '飲恨遺珠・明年再戰' : '萬年住院醫師 (R)';
+  const evRate = S.evTot>0 ? S.evOk/S.evTot : 1;
+  if(S.kno>=120 && S.flags.paper_hero) return '學術巨塔・教授接班人';
+  if(S.ski>=120 && evRate>=0.75) return '神手 V.S.・醫院王牌';
+  if(S.com>=120 && !S.flags.complaint) return '醫界外交官・護理站團寵';
+  if(S.kno>=95 && S.ski>=95 && S.com>=95) return '六邊形全能主治';
+  if(S.burnouts===0 && S.sta>=65) return '佛系養生主治醫師';
+  if(S.burnouts>=2) return '燃燒生命的戰神';
+  if(S.flags.slash_life && S.com>=85) return '跨界斜槓・醫學新星';
+  if(S.flags.warm_doc && S.flags.good_mentor) return '溫暖仁醫・病人守護者';
+  return '新晉主治醫師 (V.S.)';
+}
+
+async function finishExam(){
+ const pass=S.score>=PASSN;
+ S.title = decideTitle(pass);
+ const cx = loadCodex();
+ cx.runs++;
+ cx.eventsOk += S.evOk;
+ cx.eventsTotal += S.evTot;
+ cx.burnouts += S.burnouts;
+ if(pass) cx.cleared[S.dept] = Math.max(cx.cleared[S.dept]||0, S.score);
+ if(!cx.titles.includes(S.title)) cx.titles.push(S.title);
+ saveCodex(cx);
+
+ await makeCard(pass);
+ const tInfo=TITLES_INFO.find(x=>x.id===S.title);
+ $('res-epilogue').innerHTML=`<b>📜 職涯結局後記・${S.title}</b><span>${tInfo?tInfo.ep:''}</span>`;
+ $('s-res').classList.toggle('fail',!pass);show('s-res');
+ SFX.stamp();
+ pass?(SFX.pass(),confetti()):SFX.fail();setTimeout(()=>BGM.go(pass?'win':'lose'),pass?2600:2200)}
+
+let cfRaf=0;
+function stopConfetti(){if(cfRaf){cancelAnimationFrame(cfRaf);cfRaf=0}}
+function confetti(){stopConfetti();const cv=$('cf'),x=cv.getContext('2d');cv.width=cv.clientWidth*2;cv.height=cv.clientHeight*2;
+ const cols=['#F5C84C','#2E9E69','#12ABBD','#fff','#E5566C'],ps=Array.from({length:110},()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height*.6,w:8+Math.random()*10,h:14+Math.random()*10,vy:3+Math.random()*5,vx:(Math.random()-.5)*3,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*5|0]}));
+ let last=performance.now(),elapsed=0;
+ function loop(now){const dt=Math.min((now-last)/16.667,3);last=now;elapsed+=dt;x.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});if(elapsed<200)cfRaf=requestAnimationFrame(loop);else{x.clearRect(0,0,cv.width,cv.height);cfRaf=0}}
+ cfRaf=requestAnimationFrame(loop)}
+
+function plus(x,cx,cy,r){x.fillRect(cx-r/3,cy-r,r*2/3,r*2);x.fillRect(cx-r,cy-r/3,r*2,r*2/3)}
+function drawLaurel(x,cx,cy,r,cnt,dir,col){
+ x.save();x.fillStyle=col;
+ for(let i=0;i<cnt;i++){
+  const t=i/(cnt-1),ang=(-.35+t*1.45)*dir;
+  const px=cx+Math.sin(ang)*r, py=cy-Math.cos(ang)*r;
+  x.save();x.translate(px,py);x.rotate(ang+(dir>0?.5:-.5));
+  x.beginPath();x.ellipse(0,0,5.5,13,0,0,7);x.fill();x.restore();
+ }
+ x.restore();
+}
+async function makeCard(pass){
+ try{await Promise.all([document.fonts.load('900 40px "Noto Serif TC"'),document.fonts.load('700 30px "Noto Sans TC"')])}catch(e){}
+ const W=900,H=1260,c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.scale(2,2);
+ const main=pass?'#0F5568':'#4A5E6B',gold='#C9A24B',goldL='#F2D680',acc=pass?'#239463':'#D4435B',ink='#0F3640';
+ const SER='"Noto Serif TC","Songti TC",serif',SAN='"Noto Sans TC",sans-serif';
+ const dn=DEPTS[S.dept].n,yrs=S.max/12;
+
+ // 1. 外層深青藍醫院夜景背景
+ const bg=x.createLinearGradient(0,0,W,H);
+ bg.addColorStop(0,pass?'#0B2C38':'#1F2E38');bg.addColorStop(.5,pass?'#124858':'#2B3E4A');bg.addColorStop(1,pass?'#08212B':'#17232B');
+ x.fillStyle=bg;x.fillRect(0,0,W,H);
+ const glow=x.createRadialGradient(450,85,20,450,85,320);glow.addColorStop(0,'rgba(120,235,245,.28)');glow.addColorStop(1,'rgba(0,0,0,0)');
+ x.fillStyle=glow;x.fillRect(0,0,W,360);
+ // 醫院夜景窗格微光與標語
+ x.fillStyle='rgba(255,255,255,.04)';for(let i=0;i<6;i++)x.fillRect(60+i*145,0,2,180);
+ x.fillStyle='rgba(220,245,250,.7)';x.font=`italic 700 18px ${SER}`;x.textAlign='left';
+ x.fillText('守住生命',54,48);x.fillText('也守住初心',54,74);
+ x.textAlign='right';x.font=`italic 600 15px ${SAN}`;x.fillStyle='rgba(200,235,245,.55)';
+ x.fillText('A Better Doctor',W-54,46);x.fillText('Tomorrow',W-54,66);
+ // 左下角醫院剪影
+ x.save();x.fillStyle='rgba(8,26,34,.55)';x.fillRect(0,1115,170,145);x.fillRect(140,1150,90,110);
+ x.fillStyle='rgba(120,220,235,.18)';for(let r=0;r<3;r++)for(let k=0;k<4;k++)x.fillRect(22+k*32,1155+r*28,18,16);
+ x.fillStyle='rgba(255,255,255,.5)';plus(x,46,1135,10);x.font=`900 13px ${SAN}`;x.textAlign='left';x.fillText('HOSPITAL',64,1140);x.restore();
+
+ // 2. 拱頂羊皮紙主卡片
+ x.save();
+ x.beginPath();x.moveTo(36,120);x.quadraticCurveTo(450,24,864,120);x.lineTo(864,1205);x.quadraticCurveTo(864,1224,845,1224);x.lineTo(55,1224);x.quadraticCurveTo(36,1224,36,1205);x.closePath();
+ const pap=x.createLinearGradient(0,60,0,1224);pap.addColorStop(0,pass?'#FCF9F0':'#F2F5F7');pap.addColorStop(1,pass?'#F2ECE0':'#E6ECEF');
+ x.fillStyle=pap;x.fill();
+ x.clip();
+ const noiseTile=document.createElement('canvas');noiseTile.width=noiseTile.height=128;
+ const nx=noiseTile.getContext('2d');
+ for(let i=0;i<160;i++){nx.fillStyle=`rgba(90,70,40,${Math.random()*.04})`;nx.fillRect(Math.random()*128,Math.random()*128,1.5,1.5)}
+ const pat=x.createPattern(noiseTile,'repeat');if(pat){x.fillStyle=pat;x.fillRect(0,0,W,H)}
+ // 淡十字底紋與防偽浮水印
+ x.fillStyle='rgba(15,85,104,.035)';for(let i=0;i<8;i++)for(let j=0;j<11;j++)plus(x,60+i*115+(j%2)*50,80+j*115,13);
+ x.save();x.globalAlpha=.05;x.fillStyle=ink;x.font=`700 24px ${SAN}`;x.textAlign='center';x.translate(450,640);x.rotate(-.45);
+ for(let r=-8;r<=8;r++)x.fillText('@alexchiencsl　　'.repeat(8),(r%2)*110,r*95);x.restore();
+ // 右側蛇杖淡浮水印
+ x.save();x.globalAlpha=.09;x.strokeStyle='#155C70';x.fillStyle='#155C70';x.lineWidth=4;
+ x.beginPath();x.moveTo(748,370);x.lineTo(748,545);x.stroke();
+ x.beginPath();x.arc(748,364,9,0,7);x.fill();
+ x.beginPath();x.moveTo(748,382);x.quadraticCurveTo(682,368,690,410);x.quadraticCurveTo(718,405,748,400);x.stroke();
+ x.beginPath();x.moveTo(748,382);x.quadraticCurveTo(814,368,806,410);x.quadraticCurveTo(778,405,748,400);x.stroke();
+ x.beginPath();x.moveTo(728,425);x.bezierCurveTo(780,445,716,475,768,495);x.stroke();
+ x.beginPath();x.moveTo(768,425);x.bezierCurveTo(716,445,780,475,728,495);x.stroke();
+ x.restore();
+ // 右側英文裝飾
+ x.fillStyle='rgba(15,54,64,.14)';x.font=`700 13px ${SAN}`;x.textAlign='left';
+ ['MORE','CARE','A HEALTHIER','WORLD'].forEach((t,i)=>x.fillText(t,760,570+i*18));
+ ['Duty Tonight','A Better Doctor','Tomorrow'].forEach((t,i)=>x.fillText(t,745,250+i*16));
+ x.restore();
+
+ // 羊皮紙金色內外雙框
+ x.strokeStyle=pass?gold:'#9FB0BA';x.lineWidth=4;
+ x.beginPath();x.moveTo(36,120);x.quadraticCurveTo(450,24,864,120);x.lineTo(864,1205);x.quadraticCurveTo(864,1224,845,1224);x.lineTo(55,1224);x.quadraticCurveTo(36,1224,36,1205);x.closePath();x.stroke();
+ x.strokeStyle='rgba(15,85,104,.35)';x.lineWidth=1.5;
+ x.beginPath();x.moveTo(46,128);x.quadraticCurveTo(450,36,854,128);x.lineTo(854,1198);x.quadraticCurveTo(854,1214,838,1214);x.lineTo(62,1214);x.quadraticCurveTo(46,1214,46,1198);x.closePath();x.stroke();
+
+ // 3. 頂部桂冠院徽
+ drawLaurel(x,450,86,74,8,1,pass?gold:'#A9B8C2');
+ drawLaurel(x,450,86,74,8,-1,pass?gold:'#A9B8C2');
+ const cg=x.createRadialGradient(450,68,8,450,82,56);cg.addColorStop(0,'#1B7991');cg.addColorStop(1,main);
+ x.fillStyle=cg;x.beginPath();x.arc(450,82,50,0,7);x.fill();
+ x.strokeStyle=pass?gold:'#B7C2C9';x.lineWidth=4;x.beginPath();x.arc(450,82,56,0,7);x.stroke();
+ x.fillStyle='#fff';plus(x,450,82,26);
+
+ // 4. 標題與金色分隔線
+ x.textAlign='center';x.fillStyle=ink;x.font=`900 54px ${SER}`;
+ x.fillText(pass?'專科醫師資格證書':'專科醫師甄審成績通知單',450,208);
+ x.fillStyle=pass?'#9E782B':'#647986';x.font=`700 19px ${SAN}`;
+ try{x.letterSpacing='4.5px'}catch(e){}
+ x.fillText(pass?'CERTIFICATE OF SPECIALTY BOARD':'BOARD EXAMINATION RESULT',450,248);
+ try{x.letterSpacing='0px'}catch(e){}
+ const lg=x.createLinearGradient(110,0,790,0);lg.addColorStop(0,'rgba(201,162,75,0)');lg.addColorStop(.5,pass?gold:'#A5B5BF');lg.addColorStop(1,'rgba(201,162,75,0)');
+ x.fillStyle=lg;x.fillRect(110,272,680,3);
+
+ // 5. 左側金框大頭照（維持遊戲原頭像）
+ x.save();
+ x.beginPath();x.roundRect(86,312,248,308,14);x.clip();
+ const pg=x.createLinearGradient(0,312,0,620);pg.addColorStop(0,'#31485A');pg.addColorStop(1,'#162734');
+ x.fillStyle=pg;x.fillRect(86,312,248,308);
+ x.fillStyle='rgba(255,255,255,.35)';x.font=`600 11px ${SAN}`;x.textAlign='left';
+ ['GOOD','DOCTORS','BRIGHTER','TOMORROWS'].forEach((t,i)=>x.fillText(t,100,336+i*14));
+ const sp=document.createElement('canvas');sp.width=sp.height=480;drawAv(sp,S.g,false);
+ x.drawImage(sp,90,348,240,240);
+ x.fillStyle='#123444';x.fillRect(86,586,248,34);
+ x.fillStyle='#E8C97A';x.font=`700 11.5px ${SAN}`;x.textAlign='center';
+ x.fillText('✦ MEDICINE CHANGES LIVES ✦',210,608);
+ x.restore();
+ x.strokeStyle=pass?gold:'#9FB0BA';x.lineWidth=4;x.beginPath();x.roundRect(86,312,248,308,14);x.stroke();
+
+ // 6. 右側醫師資訊
+ x.textAlign='left';const L=(t,y)=>{x.fillStyle='#5A7C88';x.font=`600 19px ${SAN}`;x.fillText(t,368,y)};
+ L('姓名 NAME',345);
+ let fs=54;const nm=S.name+' 醫師';while(fs>26){x.font=`900 ${fs}px ${SER}`;if(x.measureText(nm).width<=460)break;fs-=4}
+ x.fillStyle=ink;x.fillText(nm,368,406);
+ L('受訓專科與特質',456);x.fillStyle=ink;x.font=`800 24px ${SAN}`;
+ x.fillText(`${dn}（${yrs}年）｜${TRAITS[S.trait].i} ${TRAITS[S.trait].n}`,368,496);
+ L('甄審成績 SCORE',548);
+ x.fillStyle=pass?'rgba(46,158,105,.18)':'rgba(212,67,91,.15)';x.beginPath();x.roundRect(364,562,190,46,8);x.fill();
+ x.fillStyle=acc;x.font=`900 54px ${SER}`;x.fillText(`${S.score} / ${EXAMN}`,368,602);
+ const sw=x.measureText(`${S.score} / ${EXAMN}`).width;
+ x.fillStyle='#5A7C88';x.font=`600 19px ${SAN}`;x.fillText(`及格標準 ${PASSN} 題`,368+sw+20,600);
+
+ // 7. 中間證明文 + 雙側金色桂冠
+ drawLaurel(x,250,745,105,6,-1,'rgba(195,155,70,.72)');
+ drawLaurel(x,650,745,105,6,1,'rgba(195,155,70,.72)');
+ x.textAlign='center';x.fillStyle=ink;x.font=`700 26px ${SER}`;
+ (pass?[`茲證明 ${S.name} 醫師`,`已完成${dn}住院醫師 ${yrs} 年訓練（臨床 ${S.evOk}/${S.evTot}・過勞 ${S.burnouts} 次）`,'並通過專科醫師甄審','特此授予專科醫師資格']
+      :[`${S.name} 醫師參加${dn}專科甄審`,`答對 ${S.score} 題，未達及格標準（臨床 ${S.evOk}/${S.evTot}）`,'住院醫師訓練契約續約一年','請調整作息，再接再厲']).forEach((t,i)=>x.fillText(t,450,686+i*42));
+
+ // 8. 能力結算玻璃卡
+ x.fillStyle='rgba(255,255,255,.78)';x.strokeStyle='rgba(15,85,104,.22)';x.lineWidth=1.5;
+ x.beginPath();x.roundRect(84,864,732,126,14);x.fill();x.stroke();
+ [['📖','臨床知識',S.kno,'#2B7BBF',108,904],['🔪','實作技術',S.ski,'#2E9E69',482,904],['💬','醫病溝通',S.com,'#E49B2F',108,962],['💓','最終體力',S.sta,'#D4435B',482,962]].forEach(([ic,n,v,col,px,py])=>{
+  x.fillStyle='rgba(15,85,104,.1)';x.beginPath();x.arc(px+16,py-6,17,0,7);x.fill();
+  x.font='17px sans-serif';x.textAlign='center';x.fillText(ic,px+16,py);
+  x.textAlign='left';x.fillStyle=ink;x.font=`700 20px ${SAN}`;x.fillText(n,px+44,py);
+  x.textAlign='right';x.font=`900 21px ${SAN}`;x.fillText(v,px+304,py);
+  x.fillStyle='#DCE8EC';x.beginPath();x.roundRect(px+44,py+7,260,9,5);x.fill();
+  x.fillStyle=col;x.beginPath();x.roundRect(px+44,py+7,Math.max(8,260*Math.min(1,v/120)),9,5);x.fill();
+ });
+
+ // 9. 深青藍桂冠評價橫幅
+ const bn=x.createLinearGradient(130,0,770,0);bn.addColorStop(0,'#0E4B5C');bn.addColorStop(.5,'#197489');bn.addColorStop(1,'#0E4B5C');
+ x.fillStyle=bn;x.strokeStyle=pass?gold:'#9FB0BA';x.lineWidth=2.5;
+ x.beginPath();x.roundRect(140,1012,620,54,27);x.fill();x.stroke();
+ x.textAlign='center';x.fillStyle='#FFF7DF';x.font=`900 28px ${SER}`;
+ x.fillText(`✦  評價『${S.title}』  ✦`,450,1049);
+
+ // 10. 底部落款與版權
+ x.textAlign='left';x.fillStyle=ink;x.font=`700 24px ${SER}`;x.fillText('教學醫院　醫學教育委員會',104,1118);
+ x.fillStyle='#5A7C88';x.font=`500 18px ${SAN}`;x.fillText(new Date().toLocaleDateString('zh-TW'),104,1148);
+ x.fillStyle=main;x.font=`700 18px ${SAN}`;x.fillText(CR_TXT+'　#我的主治醫師之路',104,1184);
+
+ // 11. 合格金色勳章（帶雙藍緞帶） / 未通過印章
+ if(pass){
+  x.save();x.translate(748,1112);
+  // 雙藍緞帶
+  x.fillStyle='#0F5568';
+  x.beginPath();x.moveTo(-26,38);x.lineTo(-42,96);x.lineTo(-18,84);x.lineTo(-2,96);x.lineTo(0,44);x.closePath();x.fill();
+  x.beginPath();x.moveTo(26,38);x.lineTo(42,96);x.lineTo(18,84);x.lineTo(2,96);x.lineTo(0,44);x.closePath();x.fill();
+  // 金色鋸齒勳章
+  const sg=x.createRadialGradient(-12,-14,6,0,0,64);sg.addColorStop(0,'#FFF2B2');sg.addColorStop(.55,'#E4B44B');sg.addColorStop(1,'#A67721');
+  x.fillStyle=sg;x.beginPath();for(let i=0;i<56;i++){const a=i/56*Math.PI*2,r=i%2?56:64;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();
+  x.strokeStyle='#FFF8D9';x.lineWidth=2.5;x.beginPath();x.arc(0,0,46,0,7);x.stroke();
+  x.fillStyle='#FFFDF5';x.textAlign='center';x.font='16px sans-serif';x.fillText('👑',0,-20);
+  x.font=`900 34px ${SER}`;x.fillText('合格',0,15);
+  x.font='11px sans-serif';x.fillText('★ ★ ★',0,33);
+  x.restore();
+ }else{
+  x.save();x.translate(736,1122);x.rotate(-.18);x.globalAlpha=.92;x.strokeStyle=acc;x.fillStyle=acc;x.lineWidth=6;
+  x.beginPath();x.roundRect(-108,-46,216,92,10);x.stroke();x.lineWidth=2;x.beginPath();x.roundRect(-100,-38,200,76,6);x.stroke();
+  x.textAlign='center';x.font=`900 44px ${SER}`;x.fillText('未通過',0,10);x.font=`700 17px ${SAN}`;x.fillText('NOT PASSED',0,34);x.restore();
+ }
+ S.card=c;
+ const blob=await new Promise(res=>c.toBlob(b=>b?res(b):c.toBlob(res,'image/png'),'image/webp',0.92));
+ if(S.cardUrl)URL.revokeObjectURL(S.cardUrl);
+ S.cardBlob=blob;
+ S.cardUrl=URL.createObjectURL(blob);
+ $('cardimg').src=S.cardUrl}
+
+async function saveImg(){
+ if(!S.card)return;
+ const b=S.cardBlob||await new Promise(res=>S.card.toBlob(res,'image/png'));
+ const ext=b.type==='image/webp'?'webp':'png';
+ const f=new File([b],`主治醫師之路-結訓證書.${ext}`,{type:b.type});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){}
+ const a=document.createElement('a');a.href=S.cardUrl;a.download=f.name;a.click()}
+function copyText(){
+ const pass=S.score>=PASSN,t=`【我的主治醫師之路】\n👤 ${S.name} 醫師（${TRAITS[S.trait].i} ${TRAITS[S.trait].n}）\n🏥 專科：${DEPTS[S.dept].n}\n🩺 臨床處置：${S.evOk}/${S.evTot}　過勞：${S.burnouts} 次\n🎓 大考成績：${S.score} / ${EXAMN} 題（${PASSN} 題及格）\n🏅 最終評價：${S.title}\n💬 結局：${pass?'順利通過！晉升主治醫師 (V.S.)':'慘遭落榜！繼續當萬年 R'}\n#我的主治醫師之路 #住院醫師模擬器\n©️ 遊戲原創作者 Threads @alexchiencsl\n${CR_URL}`;
+ const done=()=>{$('r-copy').textContent='✅ 已複製';setTimeout(()=>$('r-copy').textContent='📋 複製戰報',2000)};
+ try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
+ function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
