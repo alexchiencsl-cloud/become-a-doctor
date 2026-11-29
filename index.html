@@ -77,7 +77,9 @@ svg.ic{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.14em
 .screen{
   position:absolute;inset:0 0 24px 0;z-index:1;
   display:none;flex-direction:column;gap:7px;padding:8px 11px 10px;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
 }
+.screen::-webkit-scrollbar{display:none}
 .screen.on{display:flex;animation:scr .35s}
 @keyframes scr{from{opacity:0;transform:scale(.985)}}
 
@@ -382,18 +384,18 @@ svg.ic{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.14em
 /* 事件舞台 */
 .evq{
   flex:none;font-size:clamp(13.5px,3.8vw,15.5px);font-weight:700;line-height:1.5;
-  max-height:36%;overflow:auto;color:#F2FCFE;
-  background:rgba(6,24,33,.45);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 10px;
+  color:#F2FCFE;
+  background:rgba(6,24,33,.45);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:9px 11px;
 }
 .evhint{
-  flex:none;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:10px;
+  flex:none;font-size:11.5px;font-weight:700;padding:6px 9px;border-radius:10px;
   background:rgba(255,235,243,.95);color:#9E1E4E;border:1px solid #F4A7C4;
 }
-.chs{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.chs{flex:1 0 auto;display:flex;flex-direction:column;gap:7px}
 .ch{
-  flex:1;min-height:0;display:flex;align-items:center;gap:8px;text-align:left;padding:5px 9px;
-  font-size:clamp(12px,3.3vw,14px);line-height:1.32;font-weight:600;color:var(--ink);
-  overflow:hidden;border-radius:12px;animation:rise .3s both;
+  flex:1 0 auto;min-height:46px;display:flex;align-items:center;gap:8px;text-align:left;padding:8px 10px;
+  font-size:clamp(12.5px,3.4vw,14px);line-height:1.38;font-weight:600;color:var(--ink);
+  border-radius:12px;animation:rise .3s both;
 }
 .ch:nth-child(2){animation-delay:.05s}.ch:nth-child(3){animation-delay:.1s}.ch:nth-child(4){animation-delay:.15s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
@@ -462,7 +464,7 @@ dialog.promo-overlay[open]{display:flex;animation:scr .25s}
 
 /* 結局 */
 #s-res.fail{background:linear-gradient(180deg,#2C3E4A,#1D2932)}
-#cardimg{flex:1;min-height:0;width:100%;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#cardimg{flex:1 0 auto;min-height:240px;max-height:54dvh;width:100%;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 .hint{flex:none;text-align:center;color:#E8F8FB;font-size:12px;font-weight:700}
 .rbtn{flex:none;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .rbtn button{padding:10px 2px;font-size:13px;font-weight:900;border-radius:14px}
@@ -478,15 +480,22 @@ dialog.promo-overlay[open]{display:flex;animation:scr .25s}
 }
 #credit a{color:#7CE8F5;font-weight:900;text-decoration:none;margin:0 3px}
 
+@media (max-width:600px){
+  .hud-quote,.row-quote,.st-q{display:none}
+  .stage{flex:1 0 auto}
+  .rg{min-height:260px}
+}
 @media (max-width:380px){
   .ib{width:32px;height:32px;font-size:15px}
   .hud-av{width:42px;height:42px}
   .hud-who b{font-size:15px}
   .hud-rm{padding:4px 8px}.hud-rm b{font-size:16px}
-  .screen{padding:6px 8px 8px}
+  .screen{padding:6px 8px 10px;gap:5px}
   .hero h1{font-size:26px}
+  .st{padding:4px 4px 5px}
+  .st b{font-size:15px}
 }
-@media (max-height:720px){
+@media (max-height:740px){
   .hero{padding:4px 4px 2px}
   .hero h1{font-size:25px}
   .hero-q-l,.hero-q-r{display:none}
@@ -497,7 +506,7 @@ dialog.promo-overlay[open]{display:flex;animation:scr .25s}
   .start-go{padding:9px;font-size:15px}
   .rb-body{padding:4px 5px}
   .rb small{display:none}
-  .fb{height:46px}
+  .fb{height:44px;padding:4px 8px}
 }
 @media (prefers-reduced-motion: reduce){
   .hero-ecg::before,.hud-ecg::before,.st.low b,.tag.r{animation:none}
@@ -717,7 +726,7 @@ dialog.promo-overlay[open]{display:flex;animation:scr .25s}
       <div class="hd"><span class="tag">第 <span id="q-n">1</span> / 20 題</span><span id="q-time" style="font-size:12px;font-weight:900;color:#FFE8A6">⏱️ 25s</span><span style="font-size:12.5px;font-weight:900;color:#72F0B0">答對 <span id="q-s">0</span></span></div>
       <div class="buff" id="q-buff" style="display:none"></div>
       <div class="ekg-card" id="q-vis" style="display:none"></div>
-      <div class="evq" id="q-t" style="max-height:36%"></div>
+      <div class="evq" id="q-t"></div>
       <div class="ex-skills" id="ex-skills"></div>
       <div class="chs" id="q-o"></div>
     </div>
@@ -1545,7 +1554,7 @@ let cur=null;
 function showEvent(){
  BGM.go('alert');cur=mix(S.pool.pop(),3);
  $('stage').classList.add('alert-glow');
- $('p-routine').style.display='none';$('p-event').style.display='flex';SFX.alert();
+ $('p-routine').style.display='none';$('p-event').style.display='flex';$('s-game').scrollTop=0;SFX.alert();
  $('ev-tag').className='tag r';
  $('ev-tag').innerHTML='⚠️ 臨床突發事件';
  renderClinicalVisual(cur[0], $('ev-vis'));
@@ -1602,7 +1611,7 @@ function showLifeEvent(){
  BGM.go('calm');curLife=S.lifePool.pop();
  $('stage').classList.remove('alert-glow');
  $('ev-vis').style.display='none';
- $('p-routine').style.display='none';$('p-event').style.display='flex';SFX.life();
+ $('p-routine').style.display='none';$('p-event').style.display='flex';$('s-game').scrollTop=0;SFX.life();
  $('ev-tag').className='tag p';
  $('ev-tag').innerHTML='💬 醫院人生抉擇';
  $('ev-hint').style.display='none';
@@ -1696,6 +1705,7 @@ function renderExamSkills(){
 function renderQ(){
  clearExamTimer();
  if(S.cq>=EXAMN){finishExam();return}
+ $('s-exam').scrollTop=0;
  Q=mix(S.qs[S.cq],4);busy=false;
  $('segs').innerHTML=Array.from({length:EXAMN},(_,i)=>`<i class="${S.res[i]===1?'c':S.res[i]===0?'w':i===S.cq?'n':''}"></i>`).join('');
  $('q-n').textContent=S.cq+1;$('q-s').textContent=S.score;$('q-t').textContent=Q[0];
