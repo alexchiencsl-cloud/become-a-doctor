@@ -541,6 +541,26 @@ dialog.promo-overlay[open]{display:flex;animation:scr .25s}
 .vol-row input[type=range]{flex:1;accent-color:var(--teal)}
 .db.locked-pro{opacity:.78;filter:grayscale(.35)}
 .tb.locked-trait{opacity:.6;filter:grayscale(.6)}
+/* 紙娃娃角色自訂系統 */
+.av-trigger{position:relative;width:72px;padding:4px;border-radius:14px;background:#F4FAFC;border:2px solid rgba(14,138,155,.28);display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
+.av-trigger canvas{width:58px;height:58px;border-radius:10px;display:block}
+.av-trigger span{font-size:10.5px;font-weight:900;color:#0E6373}
+.av-quick{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.av-qbtn{font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:8px;background:#EBF6F9;border:1px solid rgba(14,138,155,.25);color:var(--ink)}
+.av-qbtn.on{background:#FFF3D2;border-color:var(--gold);color:#5A3800}
+.av-studio-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:8px;border-radius:14px;background:#EAF6FA;border:1px solid rgba(14,138,155,.2)}
+.av-studio-top canvas{width:88px;height:88px;border-radius:14px;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15);flex:none}
+.av-studio-act{flex:1;display:flex;flex-direction:column;gap:6px}
+.av-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+.av-tab{padding:6px 4px;border-radius:9px;font-size:11.5px;font-weight:900;background:#E6F2F6;color:var(--sub);border:1px solid rgba(14,138,155,.2)}
+.av-tab.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.av-sec-lbl{font-size:11.5px;font-weight:900;color:var(--ink);margin:6px 0 4px}
+.av-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.av-chip{padding:7px 5px;border-radius:10px;font-size:11.5px;font-weight:800;background:#F4FAFC;border:1.5px solid rgba(14,138,155,.22);color:var(--ink);text-align:center}
+.av-chip.on{background:linear-gradient(180deg,#FFFDF5,#FFF0CA);border-color:var(--gold);box-shadow:0 0 0 2px rgba(235,181,72,.3)}
+.av-swatches{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0}
+.av-sw{width:30px;height:30px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.av-sw.on{outline:2.5px solid var(--teal);outline-offset:2px;transform:scale(1.08)}
 @media (min-width:900px){
   #app{max-width:960px}
   #s-start.on{display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:auto auto auto 1fr auto;column-gap:16px;align-content:start;padding:16px 20px 32px}
@@ -586,14 +606,24 @@ dialog.promo-overlay[open]{display:flex;animation:scr .25s}
   <div class="role-card px">
     <div class="card-hd"><span>👤 建立你的醫師角色</span><span class="r hand">不同的選擇，相同的熱血</span></div>
     <div class="setup-row">
-      <div class="gsel" id="gsel"></div>
+      <div class="gsel" id="gsel">
+        <button type="button" class="btn av-trigger" id="b-av-open" aria-label="自訂醫師外貌">
+          <canvas id="av-prev" width="128" height="128"></canvas>
+          <span>🎨 紙娃娃</span>
+        </button>
+      </div>
       <div class="name-box">
         <label for="inp-name">醫師姓名</label>
         <div class="inp-wrap">
           <input id="inp-name" maxlength="8" placeholder="例如：菜鳥阿明" autocomplete="off">
           <span class="pen">✎</span>
         </div>
-        <div class="name-tip hand">從菜鳥開始，書寫屬於你的醫學故事。</div>
+        <div class="av-quick">
+          <button type="button" class="av-qbtn" id="b-av-m">👨 男醫</button>
+          <button type="button" class="av-qbtn" id="b-av-f">👩 女醫</button>
+          <button type="button" class="av-qbtn" id="b-av-rand">🎲 隨機</button>
+          <button type="button" class="av-qbtn on" id="b-av-edit">✨ 捏臉</button>
+        </div>
       </div>
     </div>
   </div>
@@ -746,6 +776,31 @@ dialog.promo-overlay[open]{display:flex;animation:scr .25s}
     <button class="btn" id="r-again" style="background:linear-gradient(180deg,#F7CE66,#E59F28);color:#3D2200">🔄 重新報到</button>
   </div>
 </section>
+
+<!-- 紙娃娃角色自訂彈窗 -->
+<dialog class="sheet" id="avatar-dialog" aria-labelledby="av-title">
+  <div class="in px">
+    <h4 id="av-title"><span>🎨 醫師紙娃娃造型工坊</span><button class="ib" id="b-av-close" aria-label="關閉造型工坊" style="background:var(--red);width:28px;height:28px">✕</button></h4>
+    <div class="av-studio-top">
+      <canvas id="av-studio" width="200" height="200"></canvas>
+      <div class="av-studio-act">
+        <b style="font-size:13px;color:var(--ink)">打造你的專屬醫師形象</b>
+        <small style="font-size:11px;color:var(--sub)">選擇臉型、髮型、五官與配件，將同步套用於值班與結訓證書！</small>
+        <div style="display:flex;gap:6px;margin-top:2px">
+          <button type="button" class="btn av-qbtn" id="b-av-s-rand" style="flex:1;padding:6px">🎲 隨機造型</button>
+          <button type="button" class="go" id="b-av-done" style="flex:1.2;padding:6px;font-size:12.5px">✅ 完成套用</button>
+        </div>
+      </div>
+    </div>
+    <div class="av-tabs" id="av-tabs">
+      <button type="button" class="av-tab on" data-tab="face">臉型膚色</button>
+      <button type="button" class="av-tab" data-tab="hair">髮型髮色</button>
+      <button type="button" class="av-tab" data-tab="eyes">五官神情</button>
+      <button type="button" class="av-tab" data-tab="acc">眼鏡配件</button>
+    </div>
+    <div class="lg" id="av-panel"></div>
+  </div>
+</dialog>
 
 <!-- 履歷圖鑑彈窗 -->
 <dialog class="sheet" id="codex-sheet" aria-labelledby="codex-title">
@@ -1056,10 +1111,10 @@ function loadCodex(){
     const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('attending_doc_codex_v1');
     if(raw){
       const d = JSON.parse(raw);
-      return {cleared:d.cleared||{}, titles:d.titles||[], runs:d.runs||0, eventsOk:d.eventsOk||0, eventsTotal:d.eventsTotal||0, burnouts:d.burnouts||0, cases:d.cases||{}, proUnlocked:!!d.proUnlocked, bgmVol:d.bgmVol??0.55, sfxVol:d.sfxVol??1};
+      return {cleared:d.cleared||{}, titles:d.titles||[], runs:d.runs||0, eventsOk:d.eventsOk||0, eventsTotal:d.eventsTotal||0, burnouts:d.burnouts||0, cases:d.cases||{}, proUnlocked:!!d.proUnlocked, bgmVol:d.bgmVol??0.55, sfxVol:d.sfxVol??1, av:d.av||null};
     }
   }catch(e){}
-  return {cleared:{}, titles:[], runs:0, eventsOk:0, eventsTotal:0, burnouts:0, cases:{}, proUnlocked:false, bgmVol:0.55, sfxVol:1};
+  return {cleared:{}, titles:[], runs:0, eventsOk:0, eventsTotal:0, burnouts:0, cases:{}, proUnlocked:false, bgmVol:0.55, sfxVol:1, av:null};
 }
 function saveCodex(cx){try{localStorage.setItem(SAVE_KEY, JSON.stringify(cx))}catch(e){}}
 
@@ -1073,17 +1128,57 @@ const EXAMN=20,PASSN=12;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const mix=(q,n)=>{const o=shuf([...Array(n).keys()]);return [q[0],...o.map(i=>q[i+1]),o.indexOf(q[n+1]),q[n+2]]};
 
-/* ---------- 動態向量大頭照（含表情、疲勞、年資與專科配件） ---------- */
-function drawAv(cv,g,bg=true,opts={}){
- const x=cv.getContext('2d'),f=g==='f',{tired=false,rank=1,dept='',mood='normal'}=opts;
+/* ---------- 紙娃娃角色系統 & 動態向量大頭照 ---------- */
+const AV_PARTS = {
+  face: [{id:'oval',n:'鵝蛋臉'},{id:'round',n:'圓潤臉'},{id:'sharp',n:'瓜子臉'},{id:'square',n:'方正臉'}],
+  skin: [
+    {bg:'#F9D9B8',sh:'#EDB98C',ear:'#EDBF98'},
+    {bg:'#FFE4CD',sh:'#F2C6A5',ear:'#F4CAAB'},
+    {bg:'#F2C59F',sh:'#DFA274',ear:'#E3AA7E'},
+    {bg:'#E2AC80',sh:'#C78A5B',ear:'#CF9468'},
+    {bg:'#C98E63',sh:'#A86D44',ear:'#B3774E'}
+  ],
+  hair: [{id:'short',n:'俐落短髮'},{id:'parted',n:'中分微捲'},{id:'spiky',n:'陽光刺蝟'},{id:'bob',n:'氣質鮑伯'},{id:'long',n:'長髮飄逸'},{id:'pony',n:'元氣馬尾'}],
+  hairCol: [
+    {hi:'#433840',lo:'#282024'},
+    {hi:'#7D4C35',lo:'#593422'},
+    {hi:'#A85C32',lo:'#7C3E1C'},
+    {hi:'#4C6285',lo:'#2E3E59'},
+    {hi:'#B84A69',lo:'#872C46'},
+    {hi:'#D9B25F',lo:'#A88234'}
+  ],
+  eyes: [{id:'norm',n:'明亮雙眼'},{id:'gentle',n:'溫柔笑眼'},{id:'sharp',n:'銳利電眼'},{id:'cute',n:'水靈大眼'}],
+  mouth: [{id:'smile',n:'自信微笑'},{id:'grin',n:'開朗露齒'},{id:'calm',n:'冷靜沉穩'},{id:'cat',n:'俏皮貓嘴'}],
+  glasses: [{id:'none',n:'無眼鏡'},{id:'round',n:'文青圓框'},{id:'square',n:'專業方框'},{id:'half',n:'菁英半框'}],
+  acc: [{id:'none',n:'無配件'},{id:'mask',n:'下巴口罩'},{id:'bandaid',n:'臉頰OK繃'},{id:'beard',n:'性格鬍渣'},{id:'mole',n:'眼下淚痣'}]
+};
+const AV_PRESETS = {
+  m: {face:'oval',skin:0,hair:'short',hairCol:0,eyes:'norm',mouth:'smile',glasses:'round',acc:'none'},
+  f: {face:'oval',skin:1,hair:'long',hairCol:1,eyes:'cute',mouth:'smile',glasses:'none',acc:'none'}
+};
+function normAv(a){
+  if(!a) return {...AV_PRESETS.m};
+  if(a==='m') return {...AV_PRESETS.m};
+  if(a==='f') return {...AV_PRESETS.f};
+  return {...AV_PRESETS.m, ...a};
+}
+let av = normAv(_initCx.av || 'm');
+
+function drawAv(cv,avData,bg=true,opts={}){
+ const a=normAv(avData), x=cv.getContext('2d'),{tired=false,rank=1,dept='',mood='normal'}=opts;
+ const sk=AV_PARTS.skin[a.skin]||AV_PARTS.skin[0], hc=AV_PARTS.hairCol[a.hairCol]||AV_PARTS.hairCol[0];
  x.clearRect(0,0,cv.width,cv.height);x.save();x.scale(cv.width/200,cv.height/200);
- const lg=(y0,y1,a,b)=>{const q=x.createLinearGradient(0,y0,0,y1);q.addColorStop(0,a);q.addColorStop(1,b);return q};
+ const lg=(y0,y1,c1,c2)=>{const q=x.createLinearGradient(0,y0,0,y1);q.addColorStop(0,c1);q.addColorStop(1,c2);return q};
  const el=(cx,cy,rx,ry,fill)=>{x.fillStyle=fill;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill()};
  const P=(d,fill,stroke,lw)=>{const p=new Path2D(d);if(fill){x.fillStyle=fill;x.fill(p)}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.lineCap='round';x.stroke(p)}};
  if(bg){x.fillStyle=lg(0,200,tired?'#9AB2C2':'#CBEAFA',tired?'#4A6B82':'#67B7E2');x.fillRect(0,0,200,200);const r=x.createRadialGradient(100,82,8,100,82,120);r.addColorStop(0,'rgba(255,255,255,.65)');r.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=r;x.fillRect(0,0,200,200)}
- const hair=f?'#593422':'#282024',hg=lg(26,115,f?'#7D4C35':'#433840',hair);
- if(f)P('M46 92C42 36 158 36 154 92L160 156C150 168 138 156 140 140L60 140C62 156 50 168 40 156Z',hair);
- P('M88 126H112V158H88Z','#E6B58B');
+ const hair=hc.lo,hg=lg(26,115,hc.hi,hc.lo);
+ // 後層頭髮
+ if(a.hair==='long')P('M46 92C42 36 158 36 154 92L160 156C150 168 138 156 140 140L60 140C62 156 50 168 40 156Z',hair);
+ if(a.hair==='bob')P('M48 88C46 36 154 36 152 88L154 134C144 142 134 132 136 120L64 120C66 132 56 142 46 134Z',hair);
+ if(a.hair==='pony'){P('M128 52C164 46 174 96 158 128C146 118 144 88 132 72Z',hair);el(134,58,8,8,'#EBB548')}
+ // 脖子與白袍
+ P('M88 126H112V158H88Z',sk.sh);
  P('M6 200C6 164 46 150 100 150C154 150 194 164 194 200Z',lg(150,200,'#fff','#D5E3EA'),'#C3D4DC',1.5);
  const tieCol=dept==='EM'?'#D4435B':dept==='PED'?'#E49B2F':dept==='OBGYN'?'#7C5CC4':'#13A3B5';
  P('M76 150L100 186L124 150Z',tieCol);P('M62 153L86 150L100 192L66 200Z','#fff','#C3D4DC',1.5);P('M138 153L114 150L100 192L134 200Z','#fff','#C3D4DC',1.5);
@@ -1093,20 +1188,49 @@ function drawAv(cv,g,bg=true,opts={}){
  x.fillStyle='#fff';x.strokeStyle='#C3D4DC';x.lineWidth=1;x.beginPath();x.roundRect(132,170,26,16,3);x.fill();x.stroke();x.fillStyle='#D4435B';x.fillRect(141,173,2,8);x.fillRect(138,176,8,2);x.fillStyle='#9DB1BA';x.fillRect(147,175,8,2);x.fillRect(147,179,6,2);
  if(rank>=3){el(66,174,5,5,'#EBB548');el(66,174,2.5,2.5,'#FFF6D6')}
  if(dept==='PED'){el(54,174,6,6,'#FFD54F');P('M51 175Q54 178 57 175','','#7A4E00',1.4)}
- el(60,96,7,10,'#EDBF98');el(140,96,7,10,'#EDBF98');
- el(100,90,40,47,lg(45,137,'#F9D9B8','#EDB98C'));
- P(f?'M55 94C46 36 92 22 120 34C152 46 152 72 145 94C140 72 122 56 98 58C76 62 62 76 55 94Z':'M58 82C54 40 82 28 104 31C132 33 148 52 142 84C136 66 124 56 100 58C80 58 66 66 58 82Z',hg);
+ // 耳朵與臉型
+ el(60,96,7,10,sk.ear);el(140,96,7,10,sk.ear);
+ const faceG=lg(45,137,sk.bg,sk.sh);
+ if(a.face==='round')el(100,92,43,44,faceG);
+ else if(a.face==='sharp')P('M60 80C60 44 140 44 140 80C140 116 118 139 100 139C82 139 60 116 60 80Z',faceG);
+ else if(a.face==='square')P('M60 76C60 44 140 44 140 76L138 116C136 132 118 138 100 138C82 138 64 132 62 116Z',faceG);
+ else el(100,90,40,47,faceG);
+ // 腮紅 & 配件（淚痣、OK繃、鬍渣）
+ el(76,108,8,5,'rgba(255,120,120,.22)');el(124,108,8,5,'rgba(255,120,120,.22)');
+ if(a.acc==='mole')el(119,103,1.8,1.8,'#3A2A20');
+ if(a.acc==='bandaid'){x.save();x.translate(74,106);x.rotate(-.25);x.fillStyle='#F5D0A9';x.strokeStyle='#D9A87E';x.lineWidth=1;x.beginPath();x.roundRect(-8,-4,16,8,2);x.fill();x.stroke();x.fillStyle='#FFF5E8';x.fillRect(-3,-3,6,6);x.restore()}
+ if(a.acc==='beard'){P('M68 112Q100 144 132 112Q128 134 100 138Q72 134 68 112Z','rgba(40,32,36,.28)');P('M90 126Q100 131 110 126','rgba(40,32,36,.35)',hair,1.5)}
+ // 前層頭髮
+ if(a.hair==='long'||a.hair==='bob'||a.hair==='pony')P('M55 94C46 36 92 22 120 34C152 46 152 72 145 94C140 72 122 56 98 58C76 62 62 76 55 94Z',hg);
+ else if(a.hair==='parted')P('M56 88C52 38 92 26 100 38C108 26 148 38 144 88C136 64 114 54 100 66C86 54 64 64 56 88Z',hg);
+ else if(a.hair==='spiky')P('M56 84L48 54L68 58L74 28L96 46L108 24L122 48L144 34L138 60L154 56L142 84C132 62 68 62 56 84Z',hg);
+ else P('M58 82C54 40 82 28 104 31C132 33 148 52 142 84C136 66 124 56 100 58C80 58 66 66 58 82Z',hg);
  if(dept==='SURG'||dept==='NEURO'){P('M54 66C56 26 144 26 146 66Q100 56 54 66Z',dept==='NEURO'?'#2B6CB0':'#2A93A6','#185A66',1.5)}
- [[84,0],[116,0]].forEach(([cx])=>{el(cx,93,8,5.5,'#fff');el(cx,93,4.2,4.2,'#3A2A20');el(cx,93,2,2,'#111');el(cx+1.6,91.5,1.3,1.3,'#fff')});
+ // 眼睛與眉毛
+ [84,116].forEach((cx,idx)=>{
+  if(a.eyes==='gentle'){P(`M${cx-8} 94Q${cx} 87 ${cx+8} 94`,'',hair,2.6)}
+  else{
+    const ry=a.eyes==='cute'?7:a.eyes==='sharp'?4.5:5.5;
+    el(cx,93,8,ry,'#fff');el(cx,93,ry*.78,ry*.78,'#3A2A20');el(cx,93,2,2,'#111');el(cx+1.6,91.5,1.3,1.3,'#fff');
+    if(a.eyes==='cute')P(`M${cx+(idx?6:-6)} 88L${cx+(idx?9:-9)} 85`,'',hair,1.8);
+  }
+ });
  if(tired){P('M76 99Q84 103 92 99','','rgba(105,85,120,.55)',2.5);P('M108 99Q116 103 124 99','','rgba(105,85,120,.55)',2.5);el(132,68,3.2,5.5,'#6AD6F7')}
  P(mood==='panic'?'M74 79Q84 72 94 78':'M74 81Q84 76 94 80','',hair,3);P(mood==='panic'?'M106 78Q116 72 126 79':'M106 80Q116 76 126 81','',hair,3);
- if(f){P('M75 91L72 88','',hair,2);P('M125 91L128 88','',hair,2)}else{x.strokeStyle='#33424A';x.lineWidth=2.2;[84,116].forEach(cx=>{x.beginPath();x.arc(cx,93,12,0,7);x.stroke()});P('M96 92Q100 89 104 92','','#33424A',2.2)}
+ // 眼鏡
+ if(a.glasses==='round'){x.strokeStyle='#33424A';x.lineWidth=2.2;[84,116].forEach(cx=>{x.beginPath();x.arc(cx,93,12,0,7);x.stroke()});P('M96 92Q100 89 104 92','','#33424A',2.2)}
+ if(a.glasses==='square'){x.strokeStyle='#22303A';x.lineWidth=2.3;[71,104].forEach(rx=>{x.beginPath();x.roundRect(rx,83,25,19,4);x.stroke()});P('M96 91H104','','#22303A',2.2)}
+ if(a.glasses==='half'){x.strokeStyle='#5A6C7A';x.lineWidth=2.4;[71,104].forEach(rx=>{P(`M${rx} 87Q${rx+12} 84 ${rx+25} 87`,'','#2B3B47',2.6)});P('M96 87H104','','#2B3B47',2.2)}
+ // 鼻子與嘴巴
  P('M98 104Q100 108 103 107','','#D49C74',2);
  if(mood==='panic')el(100,119,6,5,'#8B3A42');
- else if(mood==='happy')P('M88 115Q100 128 112 115','','#B8505A',3);
+ else if(mood==='happy'||a.mouth==='grin'){P('M88 115Q100 128 112 115Z','#fff','#B8505A',2.2)}
  else if(tired)P('M91 120Q100 116 109 120','','#B8505A',2.5);
+ else if(a.mouth==='calm')P('M92 118H108','','#B8505A',2.5);
+ else if(a.mouth==='cat')P('M91 117Q96 122 100 117Q104 122 109 117','','#B8505A',2.5);
  else P('M90 117Q100 125 110 117','','#B8505A',3);
- el(76,108,8,5,'rgba(255,120,120,.22)');el(124,108,8,5,'rgba(255,120,120,.22)');
+ // 下巴醫療口罩
+ if(a.acc==='mask'){P('M67 120Q100 132 133 120L128 144Q100 152 72 144Z','#DFF4F9','#93C9D6',1.5);P('M67 122L60 106','','rgba(255,255,255,.85)',2);P('M133 122L140 106','','rgba(255,255,255,.85)',2)}
  x.restore()}
 
 /* ---------- 音效 & BGM（含獨立音量控制、動態濾波器與 16 小節變奏） ---------- */
@@ -1296,13 +1420,61 @@ function renderShop(){
   </button>`).join('');
 }
 
+let avTab='face';
+function syncAvPreview(){
+  drawAv($('av-prev'),av);
+  if($('av-studio'))drawAv($('av-studio'),av);
+  const cx=loadCodex();cx.av=av;saveCodex(cx);
+}
+function randomizeAv(){
+  const pick=arr=>arr[Math.random()*arr.length|0];
+  av={
+    face:pick(AV_PARTS.face).id,
+    skin:Math.random()*AV_PARTS.skin.length|0,
+    hair:pick(AV_PARTS.hair).id,
+    hairCol:Math.random()*AV_PARTS.hairCol.length|0,
+    eyes:pick(AV_PARTS.eyes).id,
+    mouth:pick(AV_PARTS.mouth).id,
+    glasses:pick(AV_PARTS.glasses).id,
+    acc:pick(AV_PARTS.acc).id
+  };
+  syncAvPreview();
+  if($('avatar-dialog').open)renderAvPanel();
+}
+function renderAvPanel(){
+  const p=$('av-panel');
+  const chips=(key,list)=>`<div class="av-opts">${list.map(o=>`<button type="button" class="av-chip ${av[key]===o.id?'on':''}" data-k="${key}" data-v="${o.id}">${o.n}</button>`).join('')}</div>`;
+  const swatches=(key,list,getCol)=>`<div class="av-swatches">${list.map((o,i)=>`<button type="button" class="av-sw ${av[key]===i?'on':''}" data-k="${key}" data-i="${i}" style="background:${getCol(o)}" aria-label="${key} ${i+1}"></button>`).join('')}</div>`;
+  if(avTab==='face') p.innerHTML=`<div class="av-sec-lbl">臉型輪廓</div>${chips('face',AV_PARTS.face)}<div class="av-sec-lbl">膚色</div>${swatches('skin',AV_PARTS.skin,s=>s.bg)}`;
+  if(avTab==='hair') p.innerHTML=`<div class="av-sec-lbl">髮型樣式</div>${chips('hair',AV_PARTS.hair)}<div class="av-sec-lbl">髮色</div>${swatches('hairCol',AV_PARTS.hairCol,c=>c.hi)}`;
+  if(avTab==='eyes') p.innerHTML=`<div class="av-sec-lbl">眼型神韻</div>${chips('eyes',AV_PARTS.eyes)}<div class="av-sec-lbl">嘴巴表情</div>${chips('mouth',AV_PARTS.mouth)}`;
+  if(avTab==='acc')  p.innerHTML=`<div class="av-sec-lbl">眼鏡鏡框</div>${chips('glasses',AV_PARTS.glasses)}<div class="av-sec-lbl">隨身配件與特徵</div>${chips('acc',AV_PARTS.acc)}`;
+}
+
 /* ---------- 開始畫面 ---------- */
 (function init(){
  ['kno','ski','com','sta'].forEach(k=>{const el=$('art-'+k);el.innerHTML=ROUTINE_ARTS[k];el.setAttribute('aria-hidden','true')});
 
- $('gsel').innerHTML=['m','f'].map(g=>`<button class="btn gb ${g==='m'?'sel':''}" data-g="${g}"><canvas width="96" height="96" id="gc-${g}"></canvas><span class="chk">✓</span>${g==='m'?'男醫師':'女醫師'}</button>`).join('');
- ['m','f'].forEach(g=>drawAv($('gc-'+g),g));
- $('gsel').onclick=e=>{const b=e.target.closest('.gb');if(!b)return;gender=b.dataset.g;document.querySelectorAll('.gb').forEach(x=>x.classList.toggle('sel',x===b));SFX.click()};
+ drawAv($('av-prev'),av);
+ const openAvStudio=()=>{drawAv($('av-studio'),av);renderAvPanel();$('avatar-dialog').showModal();SFX.click()};
+ $('b-av-open').onclick=$('b-av-edit').onclick=openAvStudio;
+ $('b-av-m').onclick=()=>{av={...AV_PRESETS.m};syncAvPreview();SFX.click()};
+ $('b-av-f').onclick=()=>{av={...AV_PRESETS.f};syncAvPreview();SFX.click()};
+ $('b-av-rand').onclick=()=>{randomizeAv();SFX.coin()};
+ $('b-av-s-rand').onclick=()=>{randomizeAv();SFX.coin()};
+ $('b-av-done').onclick=$('b-av-close').onclick=()=>{$('avatar-dialog').close();SFX.click()};
+ $('av-tabs').onclick=e=>{
+   const b=e.target.closest('.av-tab');if(!b)return;
+   avTab=b.dataset.tab;
+   document.querySelectorAll('.av-tab').forEach(x=>x.classList.toggle('on',x===b));
+   renderAvPanel();SFX.click();
+ };
+ $('av-panel').onclick=e=>{
+   const c=e.target.closest('.av-chip');
+   if(c){av[c.dataset.k]=c.dataset.v;syncAvPreview();renderAvPanel();SFX.click();return}
+   const sw=e.target.closest('.av-sw');
+   if(sw){av[sw.dataset.k]=+sw.dataset.i;syncAvPreview();renderAvPanel();SFX.click()}
+ };
 
  renderTraits();
  $('tlist').onclick=e=>{
@@ -1362,7 +1534,7 @@ function renderShop(){
  $('b-codex-close').onclick=()=>$('codex-sheet').close();
  $('tab-codex').onclick=()=>{codexTab='codex';renderCodex();SFX.click()};
  $('tab-cases').onclick=()=>{codexTab='cases';renderCodex();SFX.click()};
- [$('sheet'),$('codex-sheet'),$('shop-dialog'),$('audio-dialog'),$('unlock-dialog')].forEach(dlg=>dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()}));
+ [$('sheet'),$('codex-sheet'),$('shop-dialog'),$('audio-dialog'),$('unlock-dialog'),$('avatar-dialog')].forEach(dlg=>dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()}));
  let rt=0;$('b-reset').onclick=e=>{const b=e.currentTarget;if(rt){clearTimeout(rt);rt=0;b.textContent='↻';resetGame()}else{b.textContent='？';say('再按一次 ？ 即放棄目前進度並重新報到。','a');rt=setTimeout(()=>{rt=0;b.textContent='↻'},2500)}};
  $('ex-go').onclick=()=>{SFX.click();startExamQs()};
  $('r-again').onclick=resetGame;$('r-save').onclick=saveImg;$('r-copy').onclick=copyText;
@@ -1380,14 +1552,14 @@ async function startGame(k){
   const initKno = 50 + (trait==='scholar'?10:0) + (trait==='ebm'?8:0);
   const initCom = 50 + (trait==='sun'?15:0);
   S={
-    name,g:gender,dept:k,trait,turn:1,max:DEPTS[k].t,
+    name,av:{...av},dept:k,trait,turn:1,max:DEPTS[k].t,
     kno:initKno,ski:50,com:initCom,sta:100,money:600,notes:0,
     pool:shuf(deptData.events),lifePool:shuf(LIFE_EVENTS),qs:shuf(deptData.exams),
     cq:0,score:0,res:[],elim:0,clue:0,timeSkill:0,
     lastAct:null,combo:0,env:null,
     flags:{},evOk:0,evTot:0,burnouts:0,lastPromoYear:1
   };
-  logs=[];busy=false;drawAv($('hud-av'),S.g,true,{rank:1,dept:S.dept});
+  logs=[];busy=false;drawAv($('hud-av'),S.av,true,{rank:1,dept:S.dept});
   $('hud-name').textContent=name+' 醫師';
   show('s-game');say(`${name} 醫師，帶著「${TRAITS[trait].n}」特質加入${DEPTS[k].n}！`);renderTurn();
  }catch(err){
@@ -1559,7 +1731,7 @@ function showEvent(){
  $('ev-tag').innerHTML='⚠️ 臨床突發事件';
  renderClinicalVisual(cur[0], $('ev-vis'));
  $('ev-q').textContent=cur[0];
- drawAv($('hud-av'),S.g,true,{tired:S.sta<30,rank:Math.ceil(S.turn/12),dept:S.dept,mood:'panic'});
+ drawAv($('hud-av'),S.av,true,{tired:S.sta<30,rank:Math.ceil(S.turn/12),dept:S.dept,mood:'panic'});
 
  const nurseOn = S.com >= (S.trait==='sun'?70:80);
  let excludeIdx = -1;
@@ -1593,7 +1765,7 @@ function pick(i){
    const dk=Math.round(8*mult), ds=Math.round(5*mult), dc=Math.round(2*mult);
    const pay = S.trait==='ebm' ? 1300 : 800;
    S.money += pay;
-   drawAv($('hud-av'),S.g,true,{tired:S.sta<30,rank:Math.ceil(S.turn/12),dept:S.dept,mood:'happy'});
+   drawAv($('hud-av'),S.av,true,{tired:S.sta<30,rank:Math.ceil(S.turn/12),dept:S.dept,mood:'happy'});
    stats(dk,ds,dc,-5);
    say(`處置正確：${cur[5]}　🧠+${dk} 🖐️+${ds} 💬+${dc} 💰+$${pay}`,'g');
  }else{
@@ -1652,7 +1824,7 @@ function bars(){
  const tired=S.sta<30;
  $('app').classList.toggle('tired',tired);
  BGM.setTired(tired);
- if($('hud-av')&&S.g)drawAv($('hud-av'),S.g,true,{tired,rank:Math.ceil((S.turn||1)/12),dept:S.dept});
+ if($('hud-av')&&S.av)drawAv($('hud-av'),S.av,true,{tired,rank:Math.ceil((S.turn||1)/12),dept:S.dept});
 }
 
 /* ---------- 大考（含 25s 倒數計時與策略主動技能） ---------- */
@@ -1874,7 +2046,7 @@ async function makeCard(pass){
  x.fillStyle=pg;x.fillRect(86,312,248,308);
  x.fillStyle='rgba(255,255,255,.35)';x.font=`600 11px ${SAN}`;x.textAlign='left';
  ['GOOD','DOCTORS','BRIGHTER','TOMORROWS'].forEach((t,i)=>x.fillText(t,100,336+i*14));
- const sp=document.createElement('canvas');sp.width=sp.height=480;drawAv(sp,S.g,false);
+ const sp=document.createElement('canvas');sp.width=sp.height=480;drawAv(sp,S.av,false,{rank:S.max/12,dept:S.dept,mood:pass?'happy':'normal'});
  x.drawImage(sp,90,348,240,240);
  x.fillStyle='#123444';x.fillRect(86,586,248,34);
  x.fillStyle='#E8C97A';x.font=`700 11.5px ${SAN}`;x.textAlign='center';
